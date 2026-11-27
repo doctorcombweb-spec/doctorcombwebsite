@@ -23,9 +23,9 @@ flowchart TD
     end
 
     subgraph Hosting["3. Vercel Edge Hosting"]
-        I["Live Static Website (aura-hair-replacement-umber.vercel.app)"]
+        I["Live Static Website (doctorcombwebsite.vercel.app)"]
         J["Fallback Rewrite Engine (0% 404s for New Posts)"]
-        K["Admin Studio Portal (aura-hair-admin.vercel.app)"]
+        K["Admin Studio Portal (doctorcomb.sanity.studio)"]
     end
 
     subgraph Google["4. Google & Social Crawlers"]
@@ -46,8 +46,8 @@ Your setup uses **two linked Vercel applications**:
 
 | Portal | URL | What It Does |
 | :--- | :--- | :--- |
-| **Main Website** | `https://aura-hair-replacement-umber.vercel.app` | The customer-facing website with services, interactive calculators, contact forms, blog lists, and standalone blog pages. |
-| **Admin Blog Studio** | `https://aura-hair-admin.vercel.app` | Your private, password-protected Sanity CMS dashboard where you write, edit, upload photos, and publish blog articles. |
+| **Main Website** | `https://doctorcombwebsite.vercel.app` | The customer-facing website with services, interactive calculators, contact forms, blog lists, and standalone blog pages. |
+| **Admin Blog Studio** | `https://doctorcomb.sanity.studio` | Your private, password-protected Sanity CMS dashboard where you write, edit, upload photos, and publish blog articles. |
 
 ---
 
@@ -59,7 +59,7 @@ When you hit **Publish** in Sanity, the system automatically translates your con
 * **`<title>` Tag:** Combines your article headline with the brand:  
   `"<Your Post Title> | AURA Hair Clinic Delhi"`
 * **`<meta name="description">`:** Takes the first 1-2 summary sentences from your **Excerpt** field. Search engines use this for search result snippets.
-* **`<link rel="canonical">`:** Automatically set to `https://aura-hair-replacement-umber.vercel.app/<slug>.html` to prevent duplicate content penalties.
+* **`<link rel="canonical">`:** Automatically set to `https://doctorcombwebsite.vercel.app/<slug>.html` to prevent duplicate content penalties.
 
 ### Step 3.2: Social Media & WhatsApp Preview Cards (Open Graph & Twitter)
 When anyone copies and pastes your blog link into WhatsApp, Instagram DM, Facebook, or LinkedIn, the platform's preview crawler reads:
@@ -103,13 +103,13 @@ Inside [`generate-blogs.js`](file:///Users/Abhishek/Desktop/Hair%20replacement/g
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- 1. Home & Blogs Hub -->
   <url>
-    <loc>https://aura-hair-replacement-umber.vercel.app/</loc>
+    <loc>https://doctorcombwebsite.vercel.app/</loc>
     <lastmod>2026-10-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://aura-hair-replacement-umber.vercel.app/blogs.html</loc>
+    <loc>https://doctorcombwebsite.vercel.app/blogs.html</loc>
     <lastmod>2026-10-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -117,7 +117,7 @@ Inside [`generate-blogs.js`](file:///Users/Abhishek/Desktop/Hair%20replacement/g
 
   <!-- 2. Dynamic Entries for EVERY Published Blog -->
   <url>
-    <loc>https://aura-hair-replacement-umber.vercel.app/hair-patch-delhi-guide.html</loc>
+    <loc>https://doctorcombwebsite.vercel.app/hair-patch-delhi-guide.html</loc>
     <lastmod>2026-10-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -130,7 +130,7 @@ Inside [`generate-blogs.js`](file:///Users/Abhishek/Desktop/Hair%20replacement/g
 User-agent: *
 Allow: /
 
-Sitemap: https://aura-hair-replacement-umber.vercel.app/sitemap.xml
+Sitemap: https://doctorcombwebsite.vercel.app/sitemap.xml
 ```
 * **How Google uses this:** Googlebot visits `/robots.txt` ➔ finds `sitemap.xml` ➔ sees all newly created blog URLs ➔ crawls and indexes them.
 
@@ -153,7 +153,7 @@ We configured [`vercel.json`](file:///Users/Abhishek/Desktop/Hair%20replacement/
 
 Whenever you want to add a new article to your website:
 
-1. Open **[https://aura-hair-admin.vercel.app](https://aura-hair-admin.vercel.app)**.
+1. Open **[https://doctorcomb.sanity.studio](https://doctorcomb.sanity.studio)**.
 2. Click **Post** ➔ **Create New (+)**.
 3. Fill in the fields:
    * **Title** (e.g. *Best Hair Patch Maintenance Routine*)
@@ -163,7 +163,7 @@ Whenever you want to add a new article to your website:
    * **Body** (Your full formatted article)
 4. Click **Publish** (green button at bottom right).
 5. **Done!**
-   * The article is immediately live at `https://aura-hair-replacement-umber.vercel.app/<your-slug>.html`.
+   * The article is immediately live at `https://doctorcombwebsite.vercel.app/<your-slug>.html`.
    * It appears automatically on `blogs.html`.
    * On the next deployment/build, a permanent static file is baked into `sitemap.xml`.
 
@@ -181,4 +181,4 @@ Whenever you want to add a new article to your website:
   ```
 * **Submit Sitemap to Google:**
   * Go to [Google Search Console](https://search.google.com/search-console)
-  * Enter URL: `https://aura-hair-replacement-umber.vercel.app/sitemap.xml`
+  * Enter URL: `https://doctorcombwebsite.vercel.app/sitemap.xml`

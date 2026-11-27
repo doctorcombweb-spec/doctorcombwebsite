@@ -6,7 +6,7 @@ const SANITY_CONFIG = {
   projectId: 'x7c5k7yy',
   dataset: 'production',
   apiVersion: '2023-05-03',
-  siteUrl: 'https://aura-hair-replacement-umber.vercel.app'
+  siteUrl: 'https://doctorcombwebsite.vercel.app'
 };
 
 // Built-in Curated Articles (High-Value SEO & Fallbacks)

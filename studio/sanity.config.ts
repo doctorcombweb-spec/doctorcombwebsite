@@ -5,7 +5,7 @@ import {schemaTypes} from './schemaTypes'
 
 export default defineConfig({
   name: 'default',
-  title: 'AURA Hair Systems Admin',
+  title: 'Doctor Comb Admin',
 
   projectId: 'x7c5k7yy',
   dataset: 'production',

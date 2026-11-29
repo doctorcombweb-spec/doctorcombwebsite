@@ -19,8 +19,10 @@ document.addEventListener('DOMContentLoaded', () => {
   renderHomepageBlogCards();
   initBlogSystem();
   initSingleBlogPostPage();
+  initGuideTocScrollSpy();
   initInstagramSection();
   initFaqAccordion();
+  initMobileCarousels();
   loadSanityBlogs();
 });
 
@@ -38,7 +40,7 @@ function initHeroCarousel() {
 
   let currentIndex = 0;
   let autoTimer = null;
-  const slideInterval = 2000; // 2.0 seconds auto interval
+  const slideInterval = 4000; // 4.0 seconds auto interval
 
   function goToSlide(index) {
     slides[currentIndex].classList.remove('active');
@@ -228,16 +230,23 @@ function initRealResultsSection() {
   const nextBtn = document.getElementById('realResultsNext');
   const wrapper = document.querySelector('.real-results-ribbon-strip');
   const track = document.getElementById('realResultsTrack');
-  const ribbonImg = document.querySelector('.real-results-ribbon-img');
+  const ribbonImgs = document.querySelectorAll('.real-results-ribbon-img');
 
   if (!wrapper) return;
 
-  const scrollAmount = 260;
+  function getScrollStep() {
+    const firstImg = wrapper.querySelector('.real-results-ribbon-img');
+    if (firstImg) {
+      const w = firstImg.getBoundingClientRect().width;
+      if (w > 0) return w + 14;
+    }
+    return 280;
+  }
 
   if (prevBtn) {
     prevBtn.addEventListener('click', () => {
       if (wrapper.scrollWidth > wrapper.clientWidth + 5) {
-        wrapper.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        wrapper.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
       } else if (track) {
         track.style.transform = 'translateX(-12px)';
         setTimeout(() => { track.style.transform = 'translateX(0)'; }, 280);
@@ -248,7 +257,7 @@ function initRealResultsSection() {
   if (nextBtn) {
     nextBtn.addEventListener('click', () => {
       if (wrapper.scrollWidth > wrapper.clientWidth + 5) {
-        wrapper.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        wrapper.scrollBy({ left: getScrollStep(), behavior: 'smooth' });
       } else if (track) {
         track.style.transform = 'translateX(12px)';
         setTimeout(() => { track.style.transform = 'translateX(0)'; }, 280);
@@ -256,13 +265,13 @@ function initRealResultsSection() {
     });
   }
 
-  // Click on image opens consultation modal with preselected category
-  if (ribbonImg) {
-    ribbonImg.style.cursor = 'pointer';
-    ribbonImg.addEventListener('click', () => {
+  // Click on any transformation image opens consultation modal
+  ribbonImgs.forEach((img) => {
+    img.style.cursor = 'pointer';
+    img.addEventListener('click', () => {
       openConsultationModal('Real Results Transformation');
     });
-  }
+  });
 }
 
 /* --------------------------------------------------------------------------
@@ -462,6 +471,8 @@ function handleReviewSubmit(e) {
       </div>
     `;
     const cloneCard = newCard.cloneNode(true);
+    cloneCard.setAttribute('data-review-clone', 'true');
+    cloneCard.setAttribute('aria-hidden', 'true');
     const existingCards = track.querySelectorAll('.review-card');
     const mid = Math.floor(existingCards.length / 2);
     track.insertBefore(newCard, existingCards[0] || null);
@@ -469,6 +480,9 @@ function handleReviewSubmit(e) {
       track.insertBefore(cloneCard, existingCards[mid]);
     } else {
       track.appendChild(cloneCard);
+    }
+    if (typeof window.refreshMobileCarousels === 'function') {
+      window.refreshMobileCarousels();
     }
   }
 
@@ -849,11 +863,23 @@ async function loadSanityBlogs() {
     "img": mainImage.asset->url,
     "category": coalesce(categories[0]->title, "Guide"),
     "date": publishedAt,
+    readTime,
     excerpt,
     takeaway,
+    proTip,
+    "sidebarImg": sidebarImage.asset->url,
+    sidebarCaption,
+    ctaKicker,
+    ctaTitle,
     "author": coalesce(author->name, "Dr. Meera Sharma"),
     "authorRole": coalesce(author->role, "Hair Specialist"),
-    body
+    body[]{
+      ...,
+      _type == "image" => {
+        ...,
+        "url": asset->url
+      }
+    }
   }`);
 
   const url = `https://${SANITY_CONFIG.projectId}.api.sanity.io/v${SANITY_CONFIG.apiVersion}/data/query/${SANITY_CONFIG.dataset}?query=${query}`;
@@ -875,13 +901,18 @@ async function loadSanityBlogs() {
           title: post.title,
           category: post.category || 'Guide',
           date: formattedDate,
-          readTime: '5 min read',
+          readTime: post.readTime || '5 min read',
           img: post.img || 'assets/images/blog_hero.jpg',
           author: post.author || 'Dr. Meera Sharma',
           authorRole: post.authorRole || 'Hair Specialist',
           authorAvatar: (post.author || 'Dr').slice(0, 2),
           excerpt: post.excerpt || (post.title + ' - Read the full guide.'),
           takeaway: post.takeaway || 'Instant, natural non-surgical hair restoration at Doctor Comb.',
+          proTip: post.proTip || '',
+          sidebarImg: post.sidebarImg || '',
+          sidebarCaption: post.sidebarCaption || '',
+          ctaKicker: post.ctaKicker || '',
+          ctaTitle: post.ctaTitle || '',
           content: portableTextToHtml(post.body)
         };
       });
@@ -893,6 +924,9 @@ async function loadSanityBlogs() {
       renderDynamicBlogCards();
       renderHomepageBlogCards();
       initSingleBlogPostPage();
+      if (typeof window.refreshMobileCarousels === 'function') {
+        window.refreshMobileCarousels();
+      }
     }
   } catch (err) {
     console.warn('[Sanity CMS] Fetch skipped (offline/CORS/no posts yet). Showing default curated articles.', err);
@@ -904,7 +938,17 @@ async function loadSanityBlogs() {
  */
 function portableTextToHtml(blocks) {
   if (!blocks || !Array.isArray(blocks)) return '<p>Full story coming soon.</p>';
-  return blocks.map(block => {
+  let html = '';
+  let listType = null;
+
+  const closeList = () => {
+    if (listType) {
+      html += listType === 'number' ? '</ol>' : '</ul>';
+      listType = null;
+    }
+  };
+
+  blocks.forEach(block => {
     if (block._type === 'block') {
       const text = (block.children || []).map(child => {
         let content = child.text || '';
@@ -913,14 +957,46 @@ function portableTextToHtml(blocks) {
         return content;
       }).join('');
 
-      if (block.style === 'h2') return `<h2>${text}</h2>`;
-      if (block.style === 'h3') return `<h3>${text}</h3>`;
-      if (block.style === 'blockquote') return `<blockquote>${text}</blockquote>`;
-      if (block.listItem === 'bullet') return `<li>${text}</li>`;
-      return `<p>${text}</p>`;
+      if (block.listItem) {
+        const nextList = block.listItem === 'number' ? 'number' : 'bullet';
+        if (listType !== nextList) {
+          closeList();
+          listType = nextList;
+          html += nextList === 'number' ? '<ol>' : '<ul>';
+        }
+        html += `<li>${text}</li>`;
+        return;
+      }
+
+      closeList();
+      if (block.style === 'h2') html += `<h2>${text}</h2>`;
+      else if (block.style === 'h3') html += `<h3>${text}</h3>`;
+      else if (block.style === 'blockquote') {
+        html += `<div class="guide-pullquote"><span class="guide-quote-icon">&ldquo;</span><p class="guide-quote-text">${text}</p><span class="guide-quote-attribution">DOCTOR COMB</span></div>`;
+      } else {
+        html += `<p>${text}</p>`;
+      }
+      return;
     }
-    return '';
-  }).join('');
+
+    closeList();
+    if (block._type === 'pullQuote' && block.quote) {
+      html += `<div class="guide-pullquote"><span class="guide-quote-icon">&ldquo;</span><p class="guide-quote-text">${block.quote}</p><span class="guide-quote-attribution">${block.attribution || 'DOCTOR COMB'}</span></div>`;
+    } else if (block._type === 'comparisonTable' && Array.isArray(block.headers)) {
+      const ths = block.headers.map(h => `<th>${h}</th>`).join('');
+      const trs = (block.rows || []).map(r => {
+        const tds = (r.cells || []).map((c, idx) => idx === 0 ? `<td><strong>${c}</strong></td>` : `<td>${c}</td>`).join('');
+        return `<tr>${tds}</tr>`;
+      }).join('');
+      html += `<div class="guide-table-wrap"><table class="guide-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+    } else if (block._type === 'image' && block.url) {
+      const caption = block.caption ? `<figcaption>${block.caption}</figcaption>` : '';
+      html += `<figure class="guide-inline-figure"><img src="${block.url}" alt="${block.alt || ''}" loading="lazy">${caption}</figure>`;
+    }
+  });
+
+  closeList();
+  return html;
 }
 
 /**
@@ -976,10 +1052,8 @@ function renderHomepageBlogCards() {
       <a href="${linkHref}" class="blog-card">
         <div class="blog-card-media">
           <img src="${item.img || 'assets/images/blog_hero.jpg'}" alt="${item.title}" class="blog-card-img" loading="lazy">
-          <span class="blog-badge-tag">${item.category || 'Guide'}</span>
         </div>
         <div class="blog-card-body">
-          <div class="blog-meta-date">${item.date || 'Recent'}</div>
           <h3 class="blog-card-title">${item.title}</h3>
           <p class="blog-card-excerpt">${item.excerpt || ''}</p>
           <div class="blog-card-footer">
@@ -1141,30 +1215,41 @@ function initSingleBlogPostPage() {
   if (takeawayText) takeawayText.textContent = article.takeaway;
 
   const proseBody = document.getElementById('postBodyProse');
-  if (proseBody) proseBody.innerHTML = article.content;
-
-  // Populate Sidebar Popular Posts
-  const sidebarList = document.getElementById('popularPostsSidebar');
-  if (sidebarList) {
-    const otherArticles = Object.keys(BLOG_ARTICLES)
-      .filter(key => key !== requestedSlug)
-      .slice(0, 4);
-
-    sidebarList.innerHTML = otherArticles.map(key => {
-      const item = BLOG_ARTICLES[key];
-      return `
-        <a href="blog-post.html?slug=${item.slug}" class="popular-post-item">
-          <img src="${item.img}" alt="${item.title}" class="popular-post-thumb" loading="lazy">
-          <div>
-            <div class="popular-post-title">${item.title}</div>
-            <div class="popular-post-date">${item.date} • ${item.readTime}</div>
-          </div>
-        </a>
-      `;
-    }).join('');
+  if (proseBody) {
+    proseBody.innerHTML = article.content;
+    buildGuideTableOfContents(proseBody);
   }
 
-  // Populate Related Articles Grid
+  // Optional Right Sidebar Media Card
+  const mediaCard = document.getElementById('guideMediaCard');
+  const mediaImg = document.getElementById('guideMediaImg');
+  const mediaCaption = document.getElementById('guideMediaCaption');
+  if (mediaCard && mediaImg) {
+    if (article.sidebarImg) {
+      mediaImg.src = article.sidebarImg;
+      mediaImg.alt = article.sidebarCaption || article.title;
+      if (mediaCaption) mediaCaption.textContent = article.sidebarCaption || '';
+      mediaCard.style.display = 'block';
+    } else {
+      mediaCard.style.display = 'none';
+    }
+  }
+
+  // Right Sidebar Pro Tip Card
+  const proTipCard = document.getElementById('guideProTipCard');
+  const proTipBody = document.getElementById('guideProTipBody');
+  if (proTipCard && proTipBody) {
+    proTipBody.textContent = article.proTip || 'Always choose 100% Remy human hair with a breathable base matched to your scalp type and daily activity.';
+    proTipCard.style.display = 'block';
+  }
+
+  // Optional Pre-Footer CTA Overrides
+  const ctaKicker = document.getElementById('guideCtaKicker');
+  if (ctaKicker && article.ctaKicker) ctaKicker.textContent = article.ctaKicker;
+  const ctaTitle = document.getElementById('guideCtaTitle');
+  if (ctaTitle && article.ctaTitle) ctaTitle.textContent = article.ctaTitle;
+
+  // Populate Related Articles Grid (3-Card Showcase)
   const relatedGrid = document.getElementById('relatedPostsGrid');
   if (relatedGrid) {
     const relatedKeys = Object.keys(BLOG_ARTICLES)
@@ -1174,24 +1259,81 @@ function initSingleBlogPostPage() {
     relatedGrid.innerHTML = relatedKeys.map(key => {
       const item = BLOG_ARTICLES[key];
       return `
-        <a href="blog-post.html?slug=${item.slug}" class="blog-card">
-          <div class="blog-card-media">
-            <img src="${item.img}" alt="${item.title}" class="blog-card-img" loading="lazy">
-            <span class="blog-badge-tag">${item.category}</span>
+        <a href="blog-post.html?slug=${item.slug}" class="guide-related-card">
+          <div class="guide-related-thumb-wrap">
+            <img src="${item.img}" alt="${item.title}" class="guide-related-thumb" loading="lazy" decoding="async">
           </div>
-          <div class="blog-card-body">
-            <div class="blog-meta-date">${item.date} • ${item.readTime}</div>
-            <h3 class="blog-card-title">${item.title}</h3>
-            <p class="blog-card-excerpt">${item.excerpt}</p>
-            <div class="blog-card-footer">
-              <span style="font-size: 0.84rem; color: #7A6652;">${item.author}</span>
-              <span class="blog-read-btn">Read Article →</span>
+          <div class="guide-related-body">
+            <div>
+              <span class="guide-related-category">${item.category}</span>
+              <h4 class="guide-related-heading">${item.title}</h4>
+            </div>
+            <div class="guide-related-footer">
+              <span>${item.readTime || '5 MIN READ'}</span>
+              <span aria-hidden="true">&rarr;</span>
             </div>
           </div>
         </a>
       `;
     }).join('');
   }
+}
+
+function buildGuideTableOfContents(proseEl) {
+  const tocBox = document.getElementById('guideTocBox');
+  const tocNav = document.getElementById('guideTocNav');
+  if (!tocNav || !proseEl) return;
+
+  const headings = Array.from(proseEl.querySelectorAll('h2'));
+  if (!headings.length) {
+    if (tocBox) tocBox.style.display = 'none';
+    return;
+  }
+  if (tocBox) tocBox.style.display = 'block';
+
+  tocNav.innerHTML = headings.map((h2, i) => {
+    const id = h2.id || `sec-${i + 1}`;
+    h2.id = id;
+    const num = String(i + 1).padStart(2, '0');
+    return `
+      <a href="#${id}" class="guide-toc-link${i === 0 ? ' active' : ''}" data-toc-target="${id}">
+        <span class="guide-toc-num">${num}</span>
+        <span>${h2.textContent}</span>
+      </a>
+    `;
+  }).join('');
+
+  const links = Array.from(tocNav.querySelectorAll('.guide-toc-link'));
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          links.forEach(l => l.classList.toggle('active', l.dataset.tocTarget === entry.target.id));
+        }
+      });
+    }, { rootMargin: '-20% 0px -65% 0px' });
+
+    headings.forEach(h2 => observer.observe(h2));
+  }
+}
+
+function initGuideTocScrollSpy() {
+  const tocNav = document.getElementById('guideTocNav');
+  const proseEl = document.querySelector('.guide-prose');
+  if (!tocNav || !proseEl) return;
+  const links = Array.from(tocNav.querySelectorAll('.guide-toc-link'));
+  const headings = Array.from(proseEl.querySelectorAll('h2[id]'));
+  if (!links.length || !headings.length || !('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.toggle('active', l.dataset.tocTarget === entry.target.id));
+      }
+    });
+  }, { rootMargin: '-20% 0px -65% 0px' });
+
+  headings.forEach(h2 => observer.observe(h2));
 }
 
 function handleSharePost(type) {
@@ -1391,6 +1533,128 @@ function initInstagramSection() {
   }
 
   startAutoRotation();
+}
+
+/* --------------------------------------------------------------------------
+   Mobile Scroll-Snap Carousel Dots & Touch Sync
+   -------------------------------------------------------------------------- */
+function initMobileCarousels() {
+  const carouselSpecs = [
+    { selector: '.what-is-grid', itemSelector: '.what-is-card', label: 'Hair options' },
+    { selector: '.how-it-works-grid', itemSelector: '.how-it-works-card', label: 'How it works steps' },
+    { selector: '.everyday-life-grid', itemSelector: '.everyday-life-card', label: 'Everyday life features' },
+    { selector: '.real-results-ribbon-strip', itemSelector: '.real-results-ribbon-img', label: 'Client transformations' },
+    { selector: '#reviewsSliderTrack', itemSelector: '.review-card:not([data-review-clone="true"])', label: 'Client reviews' },
+    { selector: '.blog-grid', itemSelector: '.blog-card', label: 'Latest articles' },
+    { selector: '.category-products-grid', itemSelector: '.product-tile-card', label: 'Products' },
+    { selector: '.services-tabs-container', itemSelector: '.service-tab-card', label: 'Hair fixing methods' },
+    { selector: '.guide-related-grid', itemSelector: '.guide-related-card', label: 'Related articles' }
+  ];
+
+  function setupCarousel(track, itemSelector, label) {
+    const items = Array.from(track.querySelectorAll(itemSelector));
+    const existingDots = track.nextElementSibling && track.nextElementSibling.classList.contains('mobile-carousel-dots')
+      ? track.nextElementSibling
+      : null;
+
+    if (items.length <= 1) {
+      if (existingDots) existingDots.remove();
+      return;
+    }
+
+    const dotsNav = existingDots || document.createElement('div');
+    dotsNav.className = 'mobile-carousel-dots';
+    dotsNav.setAttribute('role', 'tablist');
+    dotsNav.setAttribute('aria-label', label);
+    dotsNav.innerHTML = '';
+
+    const dots = items.map((item, index) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mobile-carousel-dot' + (index === 0 ? ' active' : '');
+      btn.setAttribute('aria-label', `${label} slide ${index + 1} of ${items.length}`);
+      btn.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
+      btn.addEventListener('click', () => {
+        const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+        const targetLeft = item.offsetLeft - padLeft;
+        track.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+      });
+      dotsNav.appendChild(btn);
+      return btn;
+    });
+
+    if (!existingDots) {
+      track.insertAdjacentElement('afterend', dotsNav);
+    }
+
+    function updateActiveDot() {
+      const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      let activeIdx = 0;
+
+      if (maxScroll > 0 && track.scrollLeft >= maxScroll - 8) {
+        activeIdx = items.length - 1;
+      } else {
+        let bestDist = Infinity;
+        const currentPos = track.scrollLeft + padLeft;
+        items.forEach((item, idx) => {
+          const dist = Math.abs(item.offsetLeft - currentPos);
+          if (dist < bestDist) {
+            bestDist = dist;
+            activeIdx = idx;
+          }
+        });
+      }
+
+      dots.forEach((dot, idx) => {
+        const isActive = idx === activeIdx;
+        dot.classList.toggle('active', isActive);
+        dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+    }
+
+    if (!track._carouselScrollBound) {
+      track._carouselScrollBound = true;
+      let ticking = false;
+      track.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          ticking = false;
+          if (typeof track._updateCarouselDots === 'function') {
+            track._updateCarouselDots();
+          }
+        });
+      }, { passive: true });
+    }
+
+    track._updateCarouselDots = updateActiveDot;
+    updateActiveDot();
+  }
+
+  function refreshAll() {
+    carouselSpecs.forEach((spec) => {
+      document.querySelectorAll(spec.selector).forEach((track) => {
+        setupCarousel(track, spec.itemSelector, spec.label);
+      });
+    });
+  }
+
+  window.refreshMobileCarousels = refreshAll;
+  refreshAll();
+
+  // Keep dots synced on orientation/viewport resize
+  if (!window._carouselResizeBound) {
+    window._carouselResizeBound = true;
+    window.addEventListener('resize', () => {
+      document.querySelectorAll('.mobile-carousel-dots').forEach((nav) => {
+        const prev = nav.previousElementSibling;
+        if (prev && typeof prev._updateCarouselDots === 'function') {
+          prev._updateCarouselDots();
+        }
+      });
+    }, { passive: true });
+  }
 }
 
 

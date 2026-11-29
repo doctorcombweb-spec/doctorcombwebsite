@@ -21,7 +21,7 @@
     href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500;1,6..96,700&family=Lilita+One&family=Manrope:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=senior_v3">
+  <link rel="stylesheet" href="styles.css?v=mobile_v1">
 </head>
 
 <body>
@@ -97,17 +97,18 @@
     <div class="hero-slider-track" id="heroSliderTrack">
       <div class="hero-slide active" data-slide-index="0">
         <picture>
-          <source srcset="Hero/hero_slide_1_hair_today.webp" type="image/webp">
-          <img src="Hero/hero_slide_1_hair_today.jpg"
-            alt="Hair Today, Confidence Forever - Doctor Comb Natural Hair Replacement" class="hero-slide-img"
+          <source srcset="Hero/hero_slide_2_hair_is_back.webp" type="image/webp">
+          <img src="Hero/hero_slide_2_hair_is_back.jpg"
+            alt="Hair Is Back, Confidence Back - Doctor Comb Hair Transformation" class="hero-slide-img"
             fetchpriority="high">
         </picture>
       </div>
       <div class="hero-slide" data-slide-index="1">
         <picture>
-          <source srcset="Hero/hero_slide_2_hair_is_back.webp" type="image/webp">
-          <img src="Hero/hero_slide_2_hair_is_back.jpg"
-            alt="Hair Is Back, Confidence Back - Doctor Comb Hair Transformation" class="hero-slide-img" loading="lazy">
+          <source srcset="Hero/hero_slide_1_hair_today.webp" type="image/webp">
+          <img src="Hero/hero_slide_1_hair_today.jpg"
+            alt="Hair Today, Confidence Forever - Doctor Comb Natural Hair Replacement" class="hero-slide-img"
+            loading="lazy">
         </picture>
       </div>
       <div class="hero-slide" data-slide-index="2">
@@ -120,8 +121,8 @@
       <div class="hero-slide" data-slide-index="3">
         <picture>
           <source srcset="Hero/hero_slide_4_bold_move.webp" type="image/webp">
-          <img src="Hero/hero_slide_4_bold_move.jpg"
-            alt="Bold Move, New Look - Doctor Comb Real Human Hair Patch" class="hero-slide-img" loading="lazy">
+          <img src="Hero/hero_slide_4_bold_move.jpg" alt="Bold Move, New Look - Doctor Comb Real Human Hair Patch"
+            class="hero-slide-img" loading="lazy">
         </picture>
       </div>
       <div class="hero-slide" data-slide-index="4">
@@ -147,6 +148,15 @@
         <path d="M9 18l6-6-6-6" />
       </svg>
     </button>
+
+    <!-- Slide Dots -->
+    <div class="hero-carousel-pagination" role="tablist" aria-label="Hero slides">
+      <button type="button" class="hero-dot active" data-go="0" aria-label="Slide 1"></button>
+      <button type="button" class="hero-dot" data-go="1" aria-label="Slide 2"></button>
+      <button type="button" class="hero-dot" data-go="2" aria-label="Slide 3"></button>
+      <button type="button" class="hero-dot" data-go="3" aria-label="Slide 4"></button>
+      <button type="button" class="hero-dot" data-go="4" aria-label="Slide 5"></button>
+    </div>
   </section>
 
   <!-- ==========================================================================
@@ -180,7 +190,8 @@
       <!-- Section Header -->
       <div class="what-is-header">
         <h2 class="what-is-main-title">Hair Patch or Hair <span class="what-is-accent">Wig?</span></h2>
-        <p class="what-is-main-subtitle">Two easy, no-surgery options for hair loss — pick the one that works best for you.</p>
+        <p class="what-is-main-subtitle">Two easy, no-surgery options for hair loss — pick the one that works best for
+          you.</p>
       </div>
 
       <!-- Comparison Cards Grid -->
@@ -199,12 +210,8 @@
               </p>
             </div>
             <div class="what-is-card-media">
-              <img src="assets/images/cutout_hair_patch.webp"
-                alt="Doctor Comb Targeted Hair Patch System"
-                class="what-is-card-img what-is-patch-img"
-                loading="lazy"
-                width="450"
-                height="330">
+              <img src="assets/images/cutout_hair_patch.webp" alt="Doctor Comb Targeted Hair Patch System"
+                class="what-is-card-img what-is-patch-img" loading="lazy" width="450" height="330">
             </div>
           </div>
 
@@ -212,7 +219,8 @@
           <div class="what-is-card-features" aria-label="Hair Patch Highlights">
             <div class="what-is-feature-col">
               <span class="what-is-feature-ico" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
                   <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
                   <polyline points="2 17 12 22 22 17"></polyline>
                   <polyline points="2 12 12 17 22 12"></polyline>
@@ -223,7 +231,8 @@
 
             <div class="what-is-feature-col">
               <span class="what-is-feature-ico" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
                   <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
                   <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
                 </svg>
@@ -233,7 +242,8 @@
 
             <div class="what-is-feature-col">
               <span class="what-is-feature-ico" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                   <polyline points="9 12 11 14 15 10"></polyline>
                 </svg>
@@ -246,7 +256,9 @@
           <div class="what-is-card-bottom">
             <a href="products.html#full-border-patch" class="what-is-card-btn what-is-pill-btn" id="what-is-patch-btn">
               <span>Explore Hair Patch</span>
-              <svg class="what-is-btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="what-is-btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
@@ -264,16 +276,13 @@
                 style you want.
               </h3>
               <p class="what-is-card-desc">
-                A full hair system for the entire head — looks natural, feels comfortable, and you can style it any way you like.
+                A full hair system for the entire head — looks natural, feels comfortable, and you can style it any way
+                you like.
               </p>
             </div>
             <div class="what-is-card-media">
-              <img src="assets/images/cutout_hair_wig.webp"
-                alt="Doctor Comb Full Coverage Human Hair Wig"
-                class="what-is-card-img what-is-wig-img"
-                loading="lazy"
-                width="450"
-                height="330">
+              <img src="assets/images/cutout_hair_wig.webp" alt="Doctor Comb Full Coverage Human Hair Wig"
+                class="what-is-card-img what-is-wig-img" loading="lazy" width="450" height="330">
             </div>
           </div>
 
@@ -281,7 +290,8 @@
           <div class="what-is-card-features" aria-label="Hair Wig Highlights">
             <div class="what-is-feature-col">
               <span class="what-is-feature-ico" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
                   <path d="M5 20c1-4 3-8 5-14"></path>
                   <path d="M11 20c1.2-5 3-10 5-15"></path>
                   <path d="M17 20c1-3 2-6 3.5-10"></path>
@@ -292,7 +302,8 @@
 
             <div class="what-is-feature-col">
               <span class="what-is-feature-ico" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="6" cy="6" r="3"></circle>
                   <circle cx="6" cy="18" r="3"></circle>
                   <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
@@ -305,7 +316,8 @@
 
             <div class="what-is-feature-col">
               <span class="what-is-feature-ico" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                   <polyline points="9 12 11 14 15 10"></polyline>
                 </svg>
@@ -318,7 +330,9 @@
           <div class="what-is-card-bottom">
             <a href="products.html#men-wig" class="what-is-card-btn what-is-pill-btn" id="what-is-wig-btn">
               <span>Explore Hair Wig</span>
-              <svg class="what-is-btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="what-is-btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
@@ -397,11 +411,11 @@
               <source srcset="assets/images/product_mono.webp?v=v2" type="image/webp">
               <img src="assets/images/product_mono.jpg?v=v2" alt="Full Border Patch Category" loading="lazy">
             </picture>
-            <div class="product-tag">Extra Durable</div>
           </div>
           <div class="product-body">
-            <h3 class="product-title">1. Full Border Patches</h3>
-            <p class="product-desc">Reinforced perimeter borders built for strong grip, easy at-home maintenance, and long lifespan.</p>
+            <h3 class="product-title">Full Border Patches</h3>
+            <p class="product-desc">Strong, thick edges that hold firmly, are easy to clean at home, and last a long
+              time.</p>
             <div class="product-action-bar">
               <a href="products.html#full-border-patch" class="btn btn-primary btn-md" style="flex: 1;">
                 <span>Explore Category</span>
@@ -409,7 +423,8 @@
               <a href="https://wa.me/919717114138?text=Hi%2C%20please%20send%20price%20for%20Full%20Border%20Patch%20systems"
                 target="_blank" rel="noopener" class="btn btn-whatsapp btn-md" title="WhatsApp Price">
                 <svg class="wa-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
                 </svg>
               </a>
             </div>
@@ -423,11 +438,11 @@
               <source srcset="assets/images/product_mirage.webp?v=v2" type="image/webp">
               <img src="assets/images/product_mirage.jpg?v=v2" alt="Skin Based Patches Category" loading="lazy">
             </picture>
-            <div class="product-tag">Real Scalp Look</div>
           </div>
           <div class="product-body">
-            <h3 class="product-title">2. Skin Based Patches</h3>
-            <p class="product-desc">Ultra-thin 0.03mm second-skin bases that melt into your scalp so hair looks naturally grown.</p>
+            <h3 class="product-title">Skin Based Patches</h3>
+            <p class="product-desc">Soft, skin-like base that looks just like your real scalp, even when you part or
+              comb your hair any way.</p>
             <div class="product-action-bar">
               <a href="products.html#skin-based-patches" class="btn btn-primary btn-md" style="flex: 1;">
                 <span>Explore Category</span>
@@ -435,7 +450,8 @@
               <a href="https://wa.me/919717114138?text=Hi%2C%20please%20send%20price%20for%20Skin%20Based%20Patches"
                 target="_blank" rel="noopener" class="btn btn-whatsapp btn-md" title="WhatsApp Price">
                 <svg class="wa-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
                 </svg>
               </a>
             </div>
@@ -449,11 +465,11 @@
               <source srcset="assets/images/product_lace.webp?v=v2" type="image/webp">
               <img src="assets/images/product_lace.jpg?v=v2" alt="Lace Hair Patch Category" loading="lazy">
             </picture>
-            <div class="product-tag">Breathable & Invisible</div>
           </div>
           <div class="product-body">
-            <h3 class="product-title">3. Lace Hair Patch</h3>
-            <p class="product-desc">Ultra-breathable Swiss & French lace for maximum airflow, active workouts, and an invisible hairline.</p>
+            <h3 class="product-title">Lace Hair Patch</h3>
+            <p class="product-desc">Light, airy mesh base that lets your scalp breathe during workouts and gives a
+              natural front hairline.</p>
             <div class="product-action-bar">
               <a href="products.html#lace-hair-patch" class="btn btn-primary btn-md" style="flex: 1;">
                 <span>Explore Category</span>
@@ -461,7 +477,8 @@
               <a href="https://wa.me/919717114138?text=Hi%2C%20please%20send%20price%20for%20Lace%20Hair%20Patch%20systems"
                 target="_blank" rel="noopener" class="btn btn-whatsapp btn-md" title="WhatsApp Price">
                 <svg class="wa-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
                 </svg>
               </a>
             </div>
@@ -475,11 +492,11 @@
               <source srcset="assets/images/product_poly.webp?v=v2" type="image/webp">
               <img src="assets/images/product_poly.jpg?v=v2" alt="Poly Patch Category" loading="lazy">
             </picture>
-            <div class="product-tag">Waterproof & Easy Care</div>
           </div>
           <div class="product-body">
-            <h3 class="product-title">4. Poly Patch</h3>
-            <p class="product-desc">Reliable poly bases with tiny breathable air-pores for easy washing, waterproof hold, and comfort.</p>
+            <h3 class="product-title">Poly Patch</h3>
+            <p class="product-desc">Thin, waterproof base that feels smooth on your head, stays firmly in place, and is
+              simple to clean.</p>
             <div class="product-action-bar">
               <a href="products.html#poly-patch" class="btn btn-primary btn-md" style="flex: 1;">
                 <span>Explore Category</span>
@@ -487,7 +504,8 @@
               <a href="https://wa.me/919717114138?text=Hi%2C%20please%20send%20price%20for%20Poly%20Patch%20systems"
                 target="_blank" rel="noopener" class="btn btn-whatsapp btn-md" title="WhatsApp Price">
                 <svg class="wa-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
                 </svg>
               </a>
             </div>
@@ -501,11 +519,11 @@
               <source srcset="assets/images/product_crown.webp?v=v2" type="image/webp">
               <img src="assets/images/product_crown.jpg?v=v2" alt="Men Wig Full Coverage Category" loading="lazy">
             </picture>
-            <div class="product-tag">Full Head Coverage</div>
           </div>
           <div class="product-body">
-            <h3 class="product-title">5. Men Wig</h3>
-            <p class="product-desc">Complete head coverage for advanced hair loss, with 360-degree natural styling and secure fit.</p>
+            <h3 class="product-title">Men Wig</h3>
+            <p class="product-desc">Covers your full head comfortably for complete hair loss, giving you a natural look
+              from every angle.</p>
             <div class="product-action-bar">
               <a href="products.html#men-wig" class="btn btn-primary btn-md" style="flex: 1;">
                 <span>Explore Category</span>
@@ -513,7 +531,8 @@
               <a href="https://wa.me/919717114138?text=Hi%2C%20please%20send%20price%20for%20Men%20Wig%20full%20coverage"
                 target="_blank" rel="noopener" class="btn btn-whatsapp btn-md" title="WhatsApp Price">
                 <svg class="wa-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
                 </svg>
               </a>
             </div>
@@ -527,11 +546,11 @@
               <source srcset="assets/images/product_women.webp" type="image/webp">
               <img src="assets/images/product_women.jpg" alt="Women Hair Products Category" loading="lazy">
             </picture>
-            <div class="product-tag">Patches, Wigs & Extensions</div>
           </div>
           <div class="product-body">
-            <h3 class="product-title">6. Women Products</h3>
-            <p class="product-desc">Premium 100% human hair ladies patches, full wigs, extensions, and toppers for natural volume and length.</p>
+            <h3 class="product-title">Women Products</h3>
+            <p class="product-desc">100% real human hair patches, wigs, toppers, and extensions for women to add natural
+              volume and length.</p>
             <div class="product-action-bar">
               <a href="products.html#ladies-patch" class="btn btn-primary btn-md" style="flex: 1;">
                 <span>Explore Category</span>
@@ -539,12 +558,14 @@
               <a href="https://wa.me/919717114138?text=Hi%2C%20please%20send%20price%20for%20Women%20Products%20range"
                 target="_blank" rel="noopener" class="btn btn-whatsapp btn-md" title="WhatsApp Price">
                 <svg class="wa-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
                 </svg>
               </a>
             </div>
           </div>
-        </div></div>
+        </div>
+      </div>
 
     </div>
   </section>
@@ -571,9 +592,16 @@
     <!-- Continuous Left-to-Right Touching Panoramic Ribbon -->
     <div class="real-results-ribbon-strip">
       <div class="real-results-track" id="realResultsTrack">
-        <img src="assets/images/real_results_ribbon_exact@2x.png"
-          alt="Real People. Real Results. Hair Replacement Transformations" class="real-results-ribbon-img"
-          loading="eager">
+        <img src="assets/images/real-results/transformation_1_pair.webp" alt="Hair Replacement Transformation 1"
+          class="real-results-ribbon-img" loading="eager">
+        <img src="assets/images/real-results/transformation_2_pair.webp" alt="Hair Replacement Transformation 2"
+          class="real-results-ribbon-img" loading="eager">
+        <img src="assets/images/real-results/transformation_3_pair.webp" alt="Hair Replacement Transformation 3"
+          class="real-results-ribbon-img" loading="eager">
+        <img src="assets/images/real-results/transformation_4_pair.webp" alt="Hair Replacement Transformation 4"
+          class="real-results-ribbon-img" loading="eager">
+        <img src="assets/images/real-results/transformation_5_pair.webp" alt="Hair Replacement Transformation 5"
+          class="real-results-ribbon-img" loading="eager">
       </div>
     </div>
 
@@ -619,8 +647,7 @@
       <!-- Left Column: Store Details -->
       <div class="store-content">
         <div class="store-header">
-          <h2 class="store-title">VISIT OUR STORE</h2>
-          <span class="store-tagline">EXPERIENCE IT IN PERSON</span>
+          <h2 class="store-title">VISIT OUR CLINIC</h2>
         </div>
 
         <div class="store-info-list">
@@ -678,18 +705,12 @@
         </div>
 
         <!-- Directions CTA Button (Desktop) -->
-        <a href="https://maps.app.goo.gl/L9i6q9FUrxUS6i3t8"
-          target="_blank" rel="noopener" class="store-directions-btn store-directions-desktop"
-          id="store-get-directions-btn">
+        <a href="https://maps.app.goo.gl/L9i6q9FUrxUS6i3t8" target="_blank" rel="noopener"
+          class="store-directions-btn store-directions-desktop" id="store-get-directions-btn">
           <svg class="store-nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
             <polygon points="3 11 22 2 13 21 11 13 3 11" />
           </svg>
           <span>GET DIRECTIONS</span>
-          <svg class="store-arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
         </a>
       </div>
 
@@ -698,30 +719,19 @@
         <div class="store-map-card" style="position: relative; overflow: hidden; min-height: 380px; height: 100%;">
           <iframe
             src="https://maps.google.com/maps?q=Doctor+Comb+48+Gurudwara+Road+Opp+Radhu+Palace+West+Guru+Angad+Nagar+Delhi+110092&t=&z=16&ie=UTF8&iwloc=&output=embed"
-            width="100%"
-            height="100%"
-            style="border:0; min-height: 380px; display: block;"
-            allowfullscreen=""
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            title="Doctor Comb Nirman Vihar Clinic Location">
+            width="100%" height="100%" style="border:0; min-height: 380px; display: block;" allowfullscreen=""
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Doctor Comb Nirman Vihar Clinic Location">
           </iframe>
         </div>
 
         <!-- Directions CTA Button (Mobile - Below Map) -->
         <div class="store-directions-mobile-wrap">
-          <a href="https://maps.app.goo.gl/L9i6q9FUrxUS6i3t8"
-            target="_blank" rel="noopener" class="store-directions-btn store-directions-mobile"
-            id="store-get-directions-btn-mob">
+          <a href="https://maps.app.goo.gl/L9i6q9FUrxUS6i3t8" target="_blank" rel="noopener"
+            class="store-directions-btn store-directions-mobile" id="store-get-directions-btn-mob">
             <svg class="store-nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
               <polygon points="3 11 22 2 13 21 11 13 3 11" />
             </svg>
             <span>GET DIRECTIONS</span>
-            <svg class="store-arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
           </a>
         </div>
       </div>
@@ -729,8 +739,8 @@
     </div>
   </section>
 
-  
-<!-- ==========================================================================
+
+  <!-- ==========================================================================
        SEE DOCTOR COMB IN MOTION (INSTAGRAM REELS SHOWCASE)
        ========================================================================== -->
   <section class="insta-section" id="instagram" aria-label="Doctor Comb on Instagram">
@@ -755,6 +765,18 @@
                   d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
               </svg>
               <span>Visit Instagram</span>
+              <svg class="insta-btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </a>
+            <a href="https://www.youtube.com/@doctorcombhair" target="_blank" rel="noopener"
+              class="insta-pill-btn youtube-pill-btn" aria-label="Visit Doctor Comb on YouTube">
+              <svg class="insta-btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+              <span>Visit YouTube</span>
               <svg class="insta-btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="9 18 15 12 9 6"></polyline>
@@ -903,6 +925,18 @@
                 <polyline points="9 18 15 12 9 6"></polyline>
               </svg>
             </a>
+            <a href="https://www.youtube.com/@doctorcombhair" target="_blank" rel="noopener"
+              class="insta-pill-btn youtube-pill-btn" aria-label="Visit Doctor Comb on YouTube">
+              <svg class="insta-btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+              <span>Visit YouTube</span>
+              <svg class="insta-btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </a>
           </div>
         </div>
 
@@ -936,25 +970,29 @@
               <!-- Feature 1 -->
               <div class="why-feature-row">
                 <h3 class="why-feature-heading">PERSONALISED FIT</h3>
-                <p class="why-feature-desc">We help you find the right hair system for your scalp, lifestyle and budget.</p>
+                <p class="why-feature-desc">We help you find the right hair system for your scalp, lifestyle and budget.
+                </p>
               </div>
 
               <!-- Feature 2: Sleep & Daily Comfort -->
               <div class="why-feature-row">
                 <h3 class="why-feature-heading">SLEEP IN IT</h3>
-                <p class="why-feature-desc">Wake up with full confidence. Secure medical hold lets you sleep comfortably all night.</p>
+                <p class="why-feature-desc">Wake up with full confidence. Secure medical hold lets you sleep comfortably
+                  all night.</p>
               </div>
 
               <!-- Feature 3: Swim & Shower Proof -->
               <div class="why-feature-row">
                 <h3 class="why-feature-heading">SWIM &amp; SHOWER IN IT</h3>
-                <p class="why-feature-desc">100% waterproof bond. Dive into pools, take daily hot showers, and shampoo like natural hair.</p>
+                <p class="why-feature-desc">100% waterproof bond. Dive into pools, take daily hot showers, and shampoo
+                  like natural hair.</p>
               </div>
 
               <!-- Feature 4: Exercise & Active Life -->
               <div class="why-feature-row">
                 <h3 class="why-feature-heading">EXERCISE IN IT</h3>
-                <p class="why-feature-desc">Hit the gym, sweat through high-intensity workouts, and ride with helmets with zero movement.</p>
+                <p class="why-feature-desc">Hit the gym, sweat through high-intensity workouts, and ride with helmets
+                  with zero movement.</p>
               </div>
             </div>
           </div>
@@ -982,7 +1020,7 @@
       </div>
     </div>
 
-    <div class="reviews-slider-track" id="reviewsSliderTrack" aria-hidden="true">
+    <div class="reviews-slider-track" id="reviewsSliderTrack">
 
       <div class="review-card">
         <div class="review-stars">★★★★★</div>
@@ -998,7 +1036,8 @@
 
       <div class="review-card">
         <div class="review-stars">★★★★★</div>
-        <p class="review-quote">"I ride bike daily with a tight helmet. The hair patch doesn't move at all. Best decision!"</p>
+        <p class="review-quote">"I ride bike daily with a tight helmet. The hair patch doesn't move at all. Best
+          decision!"</p>
         <div class="review-author">
           <div class="author-avatar">AS</div>
           <div>
@@ -1010,7 +1049,8 @@
 
       <div class="review-card">
         <div class="review-stars">★★★★★</div>
-        <p class="review-quote">"Done in 45 minutes without any pain. Full hair on the same day. Highly recommended!"</p>
+        <p class="review-quote">"Done in 45 minutes without any pain. Full hair on the same day. Highly recommended!"
+        </p>
         <div class="review-author">
           <div class="author-avatar">RJ</div>
           <div>
@@ -1022,7 +1062,8 @@
 
       <div class="review-card">
         <div class="review-stars">★★★★★</div>
-        <p class="review-quote">"Got the clip-on hair topper for my crown thinning. It blends so seamlessly with my real hair. Confidence restored!"</p>
+        <p class="review-quote">"Got the clip-on hair topper for my crown thinning. It blends so seamlessly with my real
+          hair. Confidence restored!"</p>
         <div class="review-author">
           <div class="author-avatar">PN</div>
           <div>
@@ -1034,7 +1075,8 @@
 
       <div class="review-card">
         <div class="review-stars">★★★★★</div>
-        <p class="review-quote">"Ultra-thin skin patch is completely undetectable even when swimming and exercising. Life changing experience."</p>
+        <p class="review-quote">"Ultra-thin skin patch is completely undetectable even when swimming and exercising.
+          Life changing experience."</p>
         <div class="review-author">
           <div class="author-avatar">RM</div>
           <div>
@@ -1046,7 +1088,8 @@
 
       <div class="review-card">
         <div class="review-stars">★★★★★</div>
-        <p class="review-quote">"Professional staff, private VIP room, and top-tier styling. Best hair replacement studio in Delhi NCR."</p>
+        <p class="review-quote">"Professional staff, private VIP room, and top-tier styling. Best hair replacement
+          clinic in Delhi NCR."</p>
         <div class="review-author">
           <div class="author-avatar">SK</div>
           <div>
@@ -1057,7 +1100,7 @@
       </div>
 
       <!-- Exact Duplicates for Seamless Continuous Loop -->
-      <div class="review-card">
+      <div class="review-card" data-review-clone="true" aria-hidden="true">
         <div class="review-stars">★★★★★</div>
         <p class="review-quote">"Got the French Lace system. Nobody in my office could tell. Looks 100% natural!"</p>
         <div class="review-author">
@@ -1069,9 +1112,10 @@
         </div>
       </div>
 
-      <div class="review-card">
+      <div class="review-card" data-review-clone="true" aria-hidden="true">
         <div class="review-stars">★★★★★</div>
-        <p class="review-quote">"I ride bike daily with a tight helmet. The hair patch doesn't move at all. Best decision!"</p>
+        <p class="review-quote">"I ride bike daily with a tight helmet. The hair patch doesn't move at all. Best
+          decision!"</p>
         <div class="review-author">
           <div class="author-avatar">AS</div>
           <div>
@@ -1081,9 +1125,10 @@
         </div>
       </div>
 
-      <div class="review-card">
+      <div class="review-card" data-review-clone="true" aria-hidden="true">
         <div class="review-stars">★★★★★</div>
-        <p class="review-quote">"Done in 45 minutes without any pain. Full hair on the same day. Highly recommended!"</p>
+        <p class="review-quote">"Done in 45 minutes without any pain. Full hair on the same day. Highly recommended!"
+        </p>
         <div class="review-author">
           <div class="author-avatar">RJ</div>
           <div>
@@ -1093,9 +1138,10 @@
         </div>
       </div>
 
-      <div class="review-card">
+      <div class="review-card" data-review-clone="true" aria-hidden="true">
         <div class="review-stars">★★★★★</div>
-        <p class="review-quote">"Got the clip-on hair topper for my crown thinning. It blends so seamlessly with my real hair. Confidence restored!"</p>
+        <p class="review-quote">"Got the clip-on hair topper for my crown thinning. It blends so seamlessly with my real
+          hair. Confidence restored!"</p>
         <div class="review-author">
           <div class="author-avatar">PN</div>
           <div>
@@ -1105,9 +1151,10 @@
         </div>
       </div>
 
-      <div class="review-card">
+      <div class="review-card" data-review-clone="true" aria-hidden="true">
         <div class="review-stars">★★★★★</div>
-        <p class="review-quote">"Ultra-thin skin patch is completely undetectable even when swimming and exercising. Life changing experience."</p>
+        <p class="review-quote">"Ultra-thin skin patch is completely undetectable even when swimming and exercising.
+          Life changing experience."</p>
         <div class="review-author">
           <div class="author-avatar">RM</div>
           <div>
@@ -1117,9 +1164,10 @@
         </div>
       </div>
 
-      <div class="review-card">
+      <div class="review-card" data-review-clone="true" aria-hidden="true">
         <div class="review-stars">★★★★★</div>
-        <p class="review-quote">"Professional staff, private VIP room, and top-tier styling. Best hair replacement studio in Delhi NCR."</p>
+        <p class="review-quote">"Professional staff, private VIP room, and top-tier styling. Best hair replacement
+          clinic in Delhi NCR."</p>
         <div class="review-author">
           <div class="author-avatar">SK</div>
           <div>
@@ -1127,7 +1175,8 @@
             <div class="author-city">Indirapuram, Ghaziabad • Men Wig</div>
           </div>
         </div>
-      </div></div>
+      </div>
+    </div>
 
     <div class="reviews-bottom-action">
       <button class="btn btn-review" id="writeReviewBtn" onclick="openReviewModal()" aria-label="Write a Review">
@@ -1148,7 +1197,6 @@
     <div class="container">
       <div class="blogs-section-header">
         <div class="blogs-section-title-wrap">
-          <span class="blogs-eyebrow">✨ EXPERT HAIR JOURNAL</span>
           <h2 class="blogs-heading">
             Latest Hair Guides & Insights
           </h2>
@@ -1164,10 +1212,8 @@
           <div class="blog-card-media">
             <img src="assets/images/blog_card_1.jpg" alt="Hair Bonding vs Hair Taping" class="blog-card-img"
               loading="lazy">
-            <span class="blog-badge-tag">Hair Solutions</span>
           </div>
           <div class="blog-card-body">
-            <div class="blog-meta-date">Oct 2026</div>
             <h3 class="blog-card-title">Hair Bonding vs Hair Taping</h3>
             <p class="blog-card-excerpt">Understand the key differences, attachment methods, maintenance routines, and
               long-term comfort between hair bonding and taping to choose the perfect solution for your daily lifestyle.
@@ -1183,10 +1229,8 @@
           <div class="blog-card-media">
             <img src="assets/images/blog_card_2.jpg" alt="How to Care for Your Hair System" class="blog-card-img"
               loading="lazy">
-            <span class="blog-badge-tag">Care & Maintenance</span>
           </div>
           <div class="blog-card-body">
-            <div class="blog-meta-date">Oct 2026</div>
             <h3 class="blog-card-title">How to Care for Your Hair System</h3>
             <p class="blog-card-excerpt">Simple daily and weekly care tips, recommended washing techniques, and
               nighttime maintenance practices to keep your hair system clean, undetectable, and lasting for months.</p>
@@ -1201,10 +1245,8 @@
           <div class="blog-card-media">
             <img src="assets/images/blog_card_3.jpg" alt="Choosing the Right Hair Replacement Method"
               class="blog-card-img" loading="lazy">
-            <span class="blog-badge-tag">Buyer's Guide</span>
           </div>
           <div class="blog-card-body">
-            <div class="blog-meta-date">Sep 2026</div>
             <h3 class="blog-card-title">Choosing the Right Hair Replacement Method</h3>
             <p class="blog-card-excerpt">A comprehensive practical guide comparing clip-on systems, lace hair patches,
               and skin base options to help you choose the best non-surgical solution for your routine.</p>
@@ -1232,7 +1274,7 @@
       <div class="footer-grid">
 
         <div class="footer-brand">
-          <a href="index.html" class="nav-logo" style="margin-bottom: 10px; text-decoration: none;">
+          <a href="index.html" class="nav-logo" style="margin-bottom: 14px; text-decoration: none;">
             <div class="nav-logo-icon">
               <img src="assets/brand/Submark.png" alt="Doctor Comb Submark" class="nav-logo-submark">
             </div>
@@ -1244,42 +1286,63 @@
             Natural, non-surgical hair replacement in under 60 minutes. 100% natural human hair systems customized to
             your hairline, skin tone, and lifestyle.
           </p>
-          <div style="font-weight: 800; color: #FFFFFF; font-size: 1.05rem; margin-top: 10px;">
-            📞 Helpline: <a href="tel:+919717114138" style="color: #FFFFFF; text-decoration: none;">+91 97171 14138</a>
-          </div>
         </div>
 
-        <div>
+        <div class="footer-col-links">
           <h3 class="footer-col-title">Quick Links</h3>
           <ul class="footer-links">
             <li><a href="index.html">Home</a></li>
-            <li><a href="services.html">Services & Methods</a></li>
-            <li><a href="products.html">Hair Systems & Products</a></li>
+            <li><a href="services.html">Services &amp; Methods</a></li>
+            <li><a href="products.html">Hair Systems &amp; Products</a></li>
             <li><a href="blogs.html">Expert Hair Journal</a></li>
             <li><a href="contact.html">Contact Us</a></li>
             <li><a href="index.html#reviews">Client Reviews</a></li>
           </ul>
         </div>
 
-        <div>
+        <div class="footer-col-location">
           <h3 class="footer-col-title">Our Clinic Location</h3>
-          <ul class="footer-links">
-            <li style="color: #FFFFFF; font-weight: 600; line-height: 1.5;">Doctor Comb®<br>48, First Floor, Gurudwara Road,<br>Opp. Radhu Palace, West Guru Angad Nagar,<br>Nearest Metro Nirman Vihar, Delhi – 110092</li>
-            <li><a
-                href="https://maps.app.goo.gl/L9i6q9FUrxUS6i3t8"
-                target="_blank" rel="noopener" style="color: var(--brand-green-accent); font-weight: 700;">Get Google
-                Directions ↗</a></li>
-            <li style="margin-top: 10px; color: #C1B59D; font-size: 0.88rem;">
-              Mon – Sun: 10:00 AM – 8:00 PM<br>(Tuesday Closed)
-            </li>
-          </ul>
+          <div class="footer-location-name">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>Doctor Comb<sup>®</sup></span>
+          </div>
+          <p class="footer-location-address">
+            48, First Floor, Gurudwara Road, Opp. Radhu Palace, West Guru Angad Nagar, Nearest Metro Nirman Vihar, Delhi
+            – 110092
+          </p>
+          <a href="https://maps.app.goo.gl/L9i6q9FUrxUS6i3t8" target="_blank" rel="noopener"
+            class="footer-directions-link">Get Google Directions ↗</a>
         </div>
 
       </div>
 
+      <div class="footer-contact-row">
+        <a href="tel:+919717114138" class="footer-contact-helpline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+            </path>
+          </svg>
+          <span>Helpline: +91 97171 14138</span>
+        </a>
+        <div class="footer-contact-hours">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>Mon – Sun: 10:00 AM – 8:00 PM<br>(Tuesday Closed)</span>
+        </div>
+      </div>
+
       <div class="footer-bottom">
-        <div>This website is owned and managed by Doctor Comb®</div>
-        <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+        <div>This website is owned and managed by Doctor Comb<sup>®</sup></div>
+        <div class="footer-bottom-extra">
           <span>100% Confidential VIP Care</span>
           <span>•</span>
           <a href="contact.html" style="color: #C1B59D; text-decoration: none;">Book Consultation</a>
@@ -1312,7 +1375,7 @@
     <div class="modal-card">
       <button class="modal-close-btn" onclick="closeConsultationModal()">&times;</button>
       <h3 class="modal-title">Book Free VIP Consultation</h3>
-      <p class="modal-subtitle">100% Private Cabin at Nirman Vihar, Delhi. No pressure to buy.</p>
+      <p class="modal-subtitle">100% Private Cabin. Visit our clinic. No pressure to buy.</p>
 
       <form id="consultForm" onsubmit="handleFormSubmit(event)">
         <input type="hidden" id="formSource" value="Modal">
@@ -1399,8 +1462,8 @@
 
           <div class="review-google-alt">
             <span>Prefer Google?</span>
-            <a href="https://maps.app.goo.gl/L9i6q9FUrxUS6i3t8"
-              target="_blank" rel="noopener" class="google-review-link">
+            <a href="https://maps.app.goo.gl/L9i6q9FUrxUS6i3t8" target="_blank" rel="noopener"
+              class="google-review-link">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
                 <path
                   d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9v-2h2v2zm0-4H9V7h2v5z" />

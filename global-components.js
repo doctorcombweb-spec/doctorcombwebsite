@@ -3,7 +3,36 @@
  * Single source of truth for the site-wide Navbar and Footer.
  */
 
-(function() {
+(function initSiteLoader() {
+  if (typeof document === 'undefined' || document.getElementById('siteLoader')) return;
+  const loader = document.createElement('div');
+  loader.id = 'siteLoader';
+  loader.className = 'site-loader';
+  loader.setAttribute('aria-hidden', 'true');
+  loader.innerHTML = '<div class="site-loader-inner"><img src="assets/brand/Submark.png" alt="Doctor Comb" class="site-loader-logo"><span class="site-loader-brand">DOCTOR COMB®</span></div>';
+
+  const attachLoader = () => {
+    if (document.body && !document.getElementById('siteLoader')) {
+      document.body.prepend(loader);
+    }
+  };
+
+  if (document.body) {
+    attachLoader();
+  } else {
+    document.addEventListener('DOMContentLoaded', attachLoader);
+  }
+
+  const hideLoader = () => {
+    loader.classList.add('is-hidden');
+    setTimeout(() => loader.remove(), 450);
+  };
+
+  window.addEventListener('load', hideLoader);
+  setTimeout(hideLoader, 1500);
+})();
+
+(function () {
   function getActiveNavKey() {
     var path = window.location.pathname.toLowerCase();
     var hash = window.location.hash.toLowerCase();
@@ -28,7 +57,7 @@
           <img src="assets/brand/Submark.png" alt="Doctor Comb Submark" class="nav-logo-submark">
         </div>
         <div class="nav-logo-text">
-          <span class="nav-logo-title">DOCTOR COMB</span>
+          <span class="nav-logo-title">DOCTOR COMB<span class="brand-tm">®</span></span>
         </div>
       </a>
 
@@ -86,53 +115,70 @@
       <div class="footer-grid">
         
         <div class="footer-brand">
-          <a href="index.html" class="nav-logo" style="margin-bottom: 16px; text-decoration: none;">
+          <a href="index.html" class="nav-logo" style="margin-bottom: 14px; text-decoration: none;">
             <div class="nav-logo-icon">
               <img src="assets/brand/Submark.png" alt="Doctor Comb Submark" class="nav-logo-submark">
             </div>
             <div class="nav-logo-text">
-              <span class="nav-logo-title">DOCTOR COMB</span>
+              <span class="nav-logo-title">DOCTOR COMB<span class="brand-tm">®</span></span>
             </div>
           </a>
           <p>
             Natural, non-surgical hair replacement in under 60 minutes. 100% natural human hair systems customized to your hairline, skin tone, and lifestyle.
           </p>
-          <div style="font-weight: 800; color: #FFFFFF; font-size: 1.15rem; margin-top: 14px;">
-            📞 Helpline: <a href="tel:+919717114138" style="color: #FFFFFF; text-decoration: none;">+91 97171 14138</a>
-          </div>
         </div>
 
-        <div>
+        <div class="footer-col-links">
           <h3 class="footer-col-title">Quick Links</h3>
           <ul class="footer-links">
             <li><a href="index.html">Home</a></li>
-            <li><a href="services.html">Services & Methods</a></li>
-            <li><a href="products.html">Hair Systems & Products</a></li>
+            <li><a href="services.html">Services &amp; Methods</a></li>
+            <li><a href="products.html">Hair Systems &amp; Products</a></li>
             <li><a href="blogs.html">Expert Hair Journal</a></li>
             <li><a href="contact.html">Contact Us</a></li>
             <li><a href="index.html#reviews">Client Reviews</a></li>
           </ul>
         </div>
 
-        <div>
+        <div class="footer-col-location">
           <h3 class="footer-col-title">Our Clinic Location</h3>
-          <ul class="footer-links">
-            <li style="color: #FFFFFF; font-weight: 600; line-height: 1.5;">Doctor Comb<br>48, First Floor, Gurudwara Road,<br>Opp. Radhu Palace, West Guru Angad Nagar,<br>Nearest Metro Nirman Vihar, Delhi – 110092</li>
-            <li><a href="https://maps.app.goo.gl/L9i6q9FUrxUS6i3t8" target="_blank" rel="noopener" style="color: var(--brand-primary-ink); font-weight: 700;">Get Google Directions ↗</a></li>
-            <li style="margin-top: 10px; color: #94A3B8; font-size: 0.88rem;">
-              Mon – Sun: 10:00 AM – 8:00 PM<br>(Tuesday Closed)
-            </li>
-          </ul>
+          <div class="footer-location-name">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>Doctor Comb<sup>®</sup></span>
+          </div>
+          <p class="footer-location-address">
+            48, First Floor, Gurudwara Road, Opp. Radhu Palace, West Guru Angad Nagar, Nearest Metro Nirman Vihar, Delhi – 110092
+          </p>
+          <a href="https://maps.app.goo.gl/L9i6q9FUrxUS6i3t8" target="_blank" rel="noopener" class="footer-directions-link">Get Google Directions ↗</a>
         </div>
 
       </div>
 
+      <div class="footer-contact-row">
+        <a href="tel:+919717114138" class="footer-contact-helpline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>Helpline: +91 97171 14138</span>
+        </a>
+        <div class="footer-contact-hours">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>Mon – Sun: 10:00 AM – 8:00 PM<br>(Tuesday Closed)</span>
+        </div>
+      </div>
+
       <div class="footer-bottom">
-        <div>This website is owned and managed by Doctor Comb</div>
-        <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+        <div>This website is owned and managed by Doctor Comb<sup>®</sup></div>
+        <div class="footer-bottom-extra">
           <span>100% Confidential VIP Care</span>
           <span>•</span>
-          <a href="contact.html" style="color: #94A3B8; text-decoration: none;">Book Consultation</a>
+          <a href="contact.html" style="color: #C1B59D; text-decoration: none;">Book Consultation</a>
         </div>
       </div>
     </div>`;
@@ -141,7 +187,10 @@
   function getMobileStickyBarHtml() {
     return `
     <a href="tel:+919717114138" class="sticky-btn sticky-call">
-      <span>📞 Call Clinic</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+      </svg>
+      <span>Call Clinic</span>
     </a>
     <a href="https://wa.me/919717114138?text=Hi%2C%20I%20want%20to%20know%20more%20about%20hair%20patch%20systems" target="_blank" rel="noopener" class="sticky-btn sticky-whatsapp">
       <svg class="wa-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

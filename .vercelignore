@@ -3,6 +3,7 @@ studio/
 
 # Raw Design files & Guides
 Brand Guide with copyright/
+/Products/
 *.ai
 *.pdf
 AURA_Blog_Portal_SEO_Architecture.html

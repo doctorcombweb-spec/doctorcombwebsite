@@ -6,24 +6,96 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact Us | Doctor Comb - Natural Looks, Real Confidence</title>
   <meta name="description"
-    content="Have a question? We're here. Speak directly with our team, chat on WhatsApp, visit our Nirman Vihar, Delhi Delhi clinic, or request a quick callback.">
+    content="Have a question? We're here. Speak directly with our team, chat on WhatsApp, visit our Nirman Vihar, Delhi clinic, or request a quick callback.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://doctorcombwebsite.vercel.app/contact.html">
 
-  <!-- High Impact Typography (Outfit, Plus Jakarta Sans, Oswald) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:site_name" content="Doctor Comb">
+  <meta property="og:url" content="https://doctorcombwebsite.vercel.app/contact.html">
+  <meta property="og:title" content="Contact Us | Doctor Comb Nirman Vihar, Delhi">
+  <meta property="og:description"
+    content="Speak directly with our team, chat on WhatsApp, visit our Nirman Vihar, Delhi clinic, or request a quick callback.">
+  <meta property="og:image" content="https://doctorcombwebsite.vercel.app/Hero/opt/hero_slide_2_hair_is_back-1024w.jpg">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://doctorcombwebsite.vercel.app/contact.html">
+  <meta name="twitter:title" content="Contact Us | Doctor Comb Nirman Vihar, Delhi">
+  <meta name="twitter:description"
+    content="Speak directly with our team, chat on WhatsApp, visit our Nirman Vihar, Delhi clinic, or request a quick callback.">
+  <meta name="twitter:image" content="https://doctorcombwebsite.vercel.app/Hero/opt/hero_slide_2_hair_is_back-1024w.jpg">
+
+  <!-- Geo Tags (Local SEO) -->
+  <meta name="geo.region" content="IN-DL">
+  <meta name="geo.placename" content="New Delhi">
+  <meta name="geo.position" content="28.6366;77.2862">
+  <meta name="ICBM" content="28.6366, 77.2862">
+
+  <!-- Structured Data: ContactPage + LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Doctor Comb Nirman Vihar, Delhi",
+    "url": "https://doctorcombwebsite.vercel.app/contact.html",
+    "mainEntity": {
+      "@type": ["HairSalon", "LocalBusiness"],
+      "@id": "https://doctorcombwebsite.vercel.app/#organization",
+      "name": "Doctor Comb",
+      "url": "https://doctorcombwebsite.vercel.app",
+      "telephone": "+91-97171-14138",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "48, First Floor, Gurudwara Road, Opp. Radhu Palace, West Guru Angad Nagar, Nearest Metro Nirman Vihar",
+        "addressLocality": "New Delhi",
+        "addressRegion": "DL",
+        "postalCode": "110092",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 28.6366,
+        "longitude": 77.2862
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "Monday"],
+          "opens": "10:00",
+          "closes": "20:00"
+        }
+      ],
+      "areaServed": [
+        { "@type": "City", "name": "New Delhi" },
+        { "@type": "City", "name": "Delhi" },
+        { "@type": "City", "name": "Gurgaon" },
+        { "@type": "City", "name": "Noida" }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/doctorcombhair",
+        "https://www.youtube.com/@doctorcombhair"
+      ]
+    }
+  }
+  </script>
+
   <!-- Brand Favicons -->
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <!-- Google Fonts: Lilita One (Chibold stand-in), Bodoni Moda (Eloora stand-in), Manrope -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500;1,6..96,700&family=Lilita+One&family=Manrope:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
+  <!-- Preload critical self-hosted font & LCP hero image -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/web/manrope-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/web/lilita-one-latin.woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif"
+    imagesrcset="assets/images/opt/contact_hero_consultant-500w.avif 500w, assets/images/opt/contact_hero_consultant-684w.avif 684w"
+    imagesizes="(max-width: 991px) 92vw, 500px" fetchpriority="high">
 
-  <link rel="stylesheet" href="styles.css?v=mobile_v1">
+  <link rel="stylesheet" href="dist/styles.common.min.css?v=perf1">
+  <link rel="stylesheet" href="dist/styles.contact.min.css?v=perf1">
 </head>
 
 <body class="contact-page">
@@ -35,7 +107,11 @@
     <div class="container nav-container">
       <a href="index.html" class="nav-logo" aria-label="Doctor Comb">
         <div class="nav-logo-icon">
-          <img src="assets/brand/Submark.png" alt="Doctor Comb Submark" class="nav-logo-submark">
+          <picture>
+            <source srcset="assets/brand/submark-96.avif" type="image/avif">
+            <source srcset="assets/brand/submark-96.webp" type="image/webp">
+            <img src="assets/brand/submark-96.png" alt="Doctor Comb Submark" class="nav-logo-submark" width="40" height="43">
+          </picture>
         </div>
         <div class="nav-logo-text">
           <span class="nav-logo-title">DOCTOR COMB<span class="brand-tm">®</span></span>
@@ -114,9 +190,13 @@
           <!-- Right: Hero Visual -->
           <div class="contact-hero-visual">
             <div class="contact-hero-img-box">
-              <img src="assets/images/contact_hero_consultant@2x.png"
-                alt="Doctor Comb hair specialist warmly consulting a client in Gurgaon clinic" width="500" height="375"
-                fetchpriority="high">
+              <picture>
+                <source srcset="assets/images/opt/contact_hero_consultant-500w.avif 500w, assets/images/opt/contact_hero_consultant-684w.avif 684w" sizes="(max-width: 991px) 92vw, 500px" type="image/avif">
+                <source srcset="assets/images/opt/contact_hero_consultant-500w.webp 500w, assets/images/opt/contact_hero_consultant-684w.webp 684w" sizes="(max-width: 991px) 92vw, 500px" type="image/webp">
+                <img src="assets/images/opt/contact_hero_consultant-684w.jpg"
+                  alt="Doctor Comb hair specialist warmly consulting a client in Delhi clinic" width="500" height="395"
+                  fetchpriority="high" decoding="sync">
+              </picture>
             </div>
           </div>
 
@@ -346,9 +426,10 @@
           </div>
 
           <!-- Right: Google Map View -->
-          <div class="centre-map-box" id="mapBoxContainer">
+          <div class="centre-map-box" id="mapBoxContainer" style="background: #281E1E;">
             <iframe
-              src="https://maps.google.com/maps?q=Doctor+Comb+48+Gurudwara+Road+Opp+Radhu+Palace+West+Guru+Angad+Nagar+Delhi+110092&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              class="lazy-map-iframe"
+              data-src="https://maps.google.com/maps?q=Doctor+Comb+48+Gurudwara+Road+Opp+Radhu+Palace+West+Guru+Angad+Nagar+Delhi+110092&t=&z=16&ie=UTF8&iwloc=&output=embed"
               width="100%" height="100%" style="border:0; min-height: 400px; width: 100%; display: block;"
               allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
               title="Doctor Comb Clinic Nirman Vihar Google Map">
@@ -371,7 +452,11 @@
         <div class="footer-brand">
           <a href="index.html" class="nav-logo" style="margin-bottom: 16px; text-decoration: none;">
             <div class="nav-logo-icon">
-              <img src="assets/brand/Submark.png" alt="Doctor Comb Submark" class="nav-logo-submark">
+              <picture>
+                <source srcset="assets/brand/submark-96.avif" type="image/avif">
+                <source srcset="assets/brand/submark-96.webp" type="image/webp">
+                <img src="assets/brand/submark-96.png" alt="Doctor Comb Submark" class="nav-logo-submark" width="40" height="43" loading="lazy">
+              </picture>
             </div>
             <div class="nav-logo-text">
               <span class="nav-logo-title">DOCTOR COMB<span class="brand-tm">®</span></span>
@@ -472,8 +557,8 @@
       }
     });
   </script>
-  <script src="global-components.js"></script>
-  <script src="app.js"></script>
+  <script defer src="dist/global-components.min.js?v=perf1"></script>
+  <script defer src="dist/app.min.js?v=perf1"></script>
 </body>
 
 </html>

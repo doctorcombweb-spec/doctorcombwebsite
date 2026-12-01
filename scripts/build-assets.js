@@ -10,6 +10,11 @@ const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 const ESBUILD = path.join(ROOT, 'studio', 'node_modules', '.bin', 'esbuild');
 
+if (!fs.existsSync(ESBUILD)) {
+  console.log('ℹ esbuild not found in studio/node_modules; using prebuilt dist/ bundles.');
+  process.exit(0);
+}
+
 if (!fs.existsSync(DIST)) {
   fs.mkdirSync(DIST, { recursive: true });
 }

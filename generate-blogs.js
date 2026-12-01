@@ -1159,6 +1159,21 @@ function fetchSanityPosts() {
   });
 }
 
+function optimizeArticleImg(url, width) {
+  if (!url) return 'assets/images/opt/blog_hero-540w.webp';
+  if (url.indexOf('cdn.sanity.io/images/') !== -1) {
+    const sep = url.indexOf('?') === -1 ? '?' : '&';
+    return `${url}${sep}auto=format&w=${width || 640}&q=75&fit=max`;
+  }
+  const m = url.match(/^assets\/images\/(blog_card_[^.]+)\.(jpg|jpeg|png)$/i);
+  if (m) return `assets/images/opt/${m[1]}.webp`;
+  const m2 = url.match(/^assets\/images\/(blog_hero|blog_consultation|blog_lifestyle|blog_styling_care|before_after|clinic_interior|lifestyle_water|what_is_hair_patching)\.(jpg|jpeg|png)$/i);
+  if (m2) return `assets/images/opt/${m2[1]}-${width >= 720 ? '960w' : '540w'}.webp`;
+  const m3 = url.match(/^assets\/images\/(product_lace|service_bonding|service_taping)\.(jpg|webp)$/i);
+  if (m3) return `assets/images/opt/${m3[1]}-${width >= 720 ? '720w' : '480w'}.webp`;
+  return url;
+}
+
 function renderHtmlTemplate(article, allArticles) {
   const pageTitle = article.seoTitle || `${article.title} | Doctor Comb Delhi`;
   const metaDesc = article.excerpt ? escapeHtmlAttr(article.excerpt) : 'Expert non-surgical hair replacement guide by Doctor Comb Nirman Vihar, Delhi.';
@@ -1176,7 +1191,7 @@ function renderHtmlTemplate(article, allArticles) {
   const relatedCardsHtml = relatedArticles.map(rel => `
     <a href="${rel.slug}.html" class="guide-related-card" data-category="${(rel.category || '').toLowerCase().replace(/[^a-z0-9]/g, '')}">
       <div class="guide-related-thumb-wrap">
-        <img src="${rel.img}" alt="${escapeHtmlAttr(rel.title)}" class="guide-related-thumb" loading="lazy" decoding="async">
+        <img src="${optimizeArticleImg(rel.img, 480)}" alt="${escapeHtmlAttr(rel.title)}" class="guide-related-thumb" width="480" height="270" loading="lazy" decoding="async">
       </div>
       <div class="guide-related-body">
         <div>
@@ -1205,7 +1220,7 @@ function renderHtmlTemplate(article, allArticles) {
   const sidebarMediaHtml = article.sidebarImg ? `
     <div class="guide-media-card" id="guideMediaCard">
       <div class="guide-media-img-wrap">
-        <img src="${article.sidebarImg}" alt="${escapeHtmlAttr(article.sidebarCaption || article.title)}" class="guide-media-img" loading="lazy" decoding="async" />
+        <img src="${optimizeArticleImg(article.sidebarImg, 480)}" alt="${escapeHtmlAttr(article.sidebarCaption || article.title)}" class="guide-media-img" width="480" height="320" loading="lazy" decoding="async" />
       </div>
       ${article.sidebarCaption ? `<p class="guide-media-caption">${article.sidebarCaption}</p>` : ''}
     </div>
@@ -1336,18 +1351,17 @@ function renderHtmlTemplate(article, allArticles) {
 ${jsonLdString}
   </script>
   
-  <!-- High Impact Typography -->
   <!-- Brand Favicons -->
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <!-- Google Fonts: Manrope & Playfair Display -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&display=swap" rel="stylesheet">
-  
-  <link rel="stylesheet" href="styles.css?v=mobile_v1">
+  <!-- Preload critical self-hosted font -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/web/manrope-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/web/lilita-one-latin.woff2" crossorigin>
+
+  <link rel="stylesheet" href="dist/styles.common.min.css?v=perf1">
+  <link rel="stylesheet" href="dist/styles.blogs.min.css?v=perf1">
 </head>
 <body>
 
@@ -1356,7 +1370,11 @@ ${jsonLdString}
     <div class="container nav-container">
       <a href="index.html" class="nav-logo" aria-label="Doctor Comb">
         <div class="nav-logo-icon">
-          <img src="assets/brand/Submark.png" alt="Doctor Comb Submark" class="nav-logo-submark">
+          <picture>
+            <source srcset="assets/brand/submark-96.avif" type="image/avif">
+            <source srcset="assets/brand/submark-96.webp" type="image/webp">
+            <img src="assets/brand/submark-96.png" alt="Doctor Comb Submark" class="nav-logo-submark" width="40" height="43">
+          </picture>
         </div>
         <div class="nav-logo-text">
           <span class="nav-logo-title">DOCTOR COMB</span>
@@ -1430,7 +1448,7 @@ ${jsonLdString}
 
       <!-- Featured Image Hero -->
       ${/blog_card_/.test(article.img) ? '' : `<div class="blog-featured-media">
-        <img src="${article.img}" alt="${escapeHtmlAttr(article.title)}" class="blog-featured-img">
+        <img src="${optimizeArticleImg(article.img, 960)}" alt="${escapeHtmlAttr(article.title)}" class="blog-featured-img" width="960" height="536" fetchpriority="high" decoding="sync">
       </div>`}
 
       <!-- Main 3-Column Content Section -->
@@ -1569,7 +1587,11 @@ ${jsonLdString}
         <div class="footer-brand">
           <a href="index.html" class="nav-logo" style="margin-bottom: 16px; text-decoration: none;">
             <div class="nav-logo-icon">
-              <img src="assets/brand/Submark.png" alt="Doctor Comb Submark" class="nav-logo-submark">
+              <picture>
+                <source srcset="assets/brand/submark-96.avif" type="image/avif">
+                <source srcset="assets/brand/submark-96.webp" type="image/webp">
+                <img src="assets/brand/submark-96.png" alt="Doctor Comb Submark" class="nav-logo-submark" width="40" height="43" loading="lazy">
+              </picture>
             </div>
             <div class="nav-logo-text">
               <span class="nav-logo-title">DOCTOR COMB</span>
@@ -1619,8 +1641,9 @@ ${jsonLdString}
     </div>
   </footer>
 
-  <script src="global-components.js"></script>
-  <script src="app.js"></script>
+  <script defer src="dist/global-components.min.js?v=perf1"></script>
+  <script defer src="dist/app.min.js?v=perf1"></script>
+  <script defer src="dist/blog-engine.min.js?v=perf1"></script>
 </body>
 </html>
 `;
@@ -1688,10 +1711,19 @@ async function runGenerator() {
       else if (rawCat.includes('care') || rawCat.includes('style') || rawCat.includes('mainten')) normCat = 'care-tips';
       else normCat = 'guides';
 
+      const imgSrc = optimizeArticleImg(article.img, 480);
+      const isSanity = imgSrc.indexOf('cdn.sanity.io/images/') !== -1;
+      const srcsetAttr = isSanity
+        ? ` srcset="${optimizeArticleImg(article.img, 440)} 440w, ${optimizeArticleImg(article.img, 640)} 640w" sizes="(max-width: 767px) 92vw, 400px"`
+        : '';
+      const loadAttr = idx === 0
+        ? 'loading="eager" fetchpriority="high" decoding="sync"'
+        : 'loading="lazy" decoding="async"';
+
       return `        <!-- Card ${idx + 1}: ${article.title} -->
         <a href="${article.slug}.html" class="editorial-blog-card" data-category="${normCat}" id="blog-card-${article.slug}">
           <div class="editorial-card-media">
-            <img src="${article.img}" alt="${escapeHtmlAttr(article.title)}" class="editorial-card-img" loading="lazy">
+            <img src="${imgSrc}"${srcsetAttr} alt="${escapeHtmlAttr(article.title)}" class="editorial-card-img" width="480" height="288" ${loadAttr}>
           </div>
           <div class="editorial-card-body">
             <span class="editorial-card-tag">${article.category}</span>

@@ -131,18 +131,17 @@
 }
   </script>
   
-  <!-- High Impact Typography -->
   <!-- Brand Favicons -->
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <!-- Google Fonts: Manrope & Playfair Display -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&display=swap" rel="stylesheet">
-  
-  <link rel="stylesheet" href="styles.css?v=mobile_v1">
+  <!-- Preload critical self-hosted font -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/web/manrope-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/web/lilita-one-latin.woff2" crossorigin>
+
+  <link rel="stylesheet" href="dist/styles.common.min.css?v=perf1">
+  <link rel="stylesheet" href="dist/styles.blogs.min.css?v=perf1">
 </head>
 <body>
 
@@ -151,7 +150,11 @@
     <div class="container nav-container">
       <a href="index.html" class="nav-logo" aria-label="Doctor Comb">
         <div class="nav-logo-icon">
-          <img src="assets/brand/Submark.png" alt="Doctor Comb Submark" class="nav-logo-submark">
+          <picture>
+            <source srcset="assets/brand/submark-96.avif" type="image/avif">
+            <source srcset="assets/brand/submark-96.webp" type="image/webp">
+            <img src="assets/brand/submark-96.png" alt="Doctor Comb Submark" class="nav-logo-submark" width="40" height="43">
+          </picture>
         </div>
         <div class="nav-logo-text">
           <span class="nav-logo-title">DOCTOR COMB</span>
@@ -225,7 +228,7 @@
 
       <!-- Featured Image Hero -->
       <div class="blog-featured-media">
-        <img src="https://cdn.sanity.io/images/x7c5k7yy/production/f343d4029573385da7d914430d8eda554df90ce0-227x109.jpg" alt="How to Care for Your Hair System: Daily Washing, Brushing &amp; Longevity Guide" class="blog-featured-img">
+        <img src="https://cdn.sanity.io/images/x7c5k7yy/production/f343d4029573385da7d914430d8eda554df90ce0-227x109.jpg?auto=format&w=960&q=75&fit=max" alt="How to Care for Your Hair System: Daily Washing, Brushing &amp; Longevity Guide" class="blog-featured-img" width="960" height="536" fetchpriority="high" decoding="sync">
       </div>
 
       <!-- Main 3-Column Content Section -->
@@ -327,7 +330,7 @@
             
     <div class="guide-media-card" id="guideMediaCard">
       <div class="guide-media-img-wrap">
-        <img src="https://cdn.sanity.io/images/x7c5k7yy/production/f189e7249db7831491ca1aae2aef63a23904918f-1376x768.jpg" alt="Gentle downward washing and sulfate-free hydration keep 100% Remy human hair soft for months." class="guide-media-img" loading="lazy" decoding="async" />
+        <img src="https://cdn.sanity.io/images/x7c5k7yy/production/f189e7249db7831491ca1aae2aef63a23904918f-1376x768.jpg?auto=format&w=480&q=75&fit=max" alt="Gentle downward washing and sulfate-free hydration keep 100% Remy human hair soft for months." class="guide-media-img" width="480" height="320" loading="lazy" decoding="async" />
       </div>
       <p class="guide-media-caption">Gentle downward washing and sulfate-free hydration keep 100% Remy human hair soft for months.</p>
     </div>
@@ -365,7 +368,7 @@
           
     <a href="base-materials-guide.html" class="guide-related-card" data-category="buyingguide">
       <div class="guide-related-thumb-wrap">
-        <img src="https://cdn.sanity.io/images/x7c5k7yy/production/f9a0138d69283bbab7ff7fad118056ce3b1bc8cb-1448x1086.jpg" alt="French Lace vs Mirage Skin vs Silk Base: Which Hair Patch Base Suits Indian Skin?" class="guide-related-thumb" loading="lazy" decoding="async">
+        <img src="https://cdn.sanity.io/images/x7c5k7yy/production/f9a0138d69283bbab7ff7fad118056ce3b1bc8cb-1448x1086.jpg?auto=format&w=480&q=75&fit=max" alt="French Lace vs Mirage Skin vs Silk Base: Which Hair Patch Base Suits Indian Skin?" class="guide-related-thumb" width="480" height="270" loading="lazy" decoding="async">
       </div>
       <div class="guide-related-body">
         <div>
@@ -381,7 +384,7 @@
   
     <a href="can-you-remove-a-hair-system.html" class="guide-related-card" data-category="hairsolutions">
       <div class="guide-related-thumb-wrap">
-        <img src="https://cdn.sanity.io/images/x7c5k7yy/production/0b241a327c06235ad5642e4a64144ac8e233b42b-227x109.jpg" alt="Can You Remove a Hair System? Safe Step-by-Step Removal &amp; Reversibility Guide" class="guide-related-thumb" loading="lazy" decoding="async">
+        <img src="https://cdn.sanity.io/images/x7c5k7yy/production/0b241a327c06235ad5642e4a64144ac8e233b42b-227x109.jpg?auto=format&w=480&q=75&fit=max" alt="Can You Remove a Hair System? Safe Step-by-Step Removal &amp; Reversibility Guide" class="guide-related-thumb" width="480" height="270" loading="lazy" decoding="async">
       </div>
       <div class="guide-related-body">
         <div>
@@ -397,7 +400,7 @@
   
     <a href="choosing-the-right-hair-replacement-method.html" class="guide-related-card" data-category="guides">
       <div class="guide-related-thumb-wrap">
-        <img src="https://cdn.sanity.io/images/x7c5k7yy/production/4bfb65e5f178f8873a731e9c1190ab70f55b1fb2-227x109.jpg" alt="Choosing the Right Hair Replacement Method: Bonding, Taping, Clipping or Weaving?" class="guide-related-thumb" loading="lazy" decoding="async">
+        <img src="https://cdn.sanity.io/images/x7c5k7yy/production/4bfb65e5f178f8873a731e9c1190ab70f55b1fb2-227x109.jpg?auto=format&w=480&q=75&fit=max" alt="Choosing the Right Hair Replacement Method: Bonding, Taping, Clipping or Weaving?" class="guide-related-thumb" width="480" height="270" loading="lazy" decoding="async">
       </div>
       <div class="guide-related-body">
         <div>
@@ -454,7 +457,11 @@
         <div class="footer-brand">
           <a href="index.html" class="nav-logo" style="margin-bottom: 16px; text-decoration: none;">
             <div class="nav-logo-icon">
-              <img src="assets/brand/Submark.png" alt="Doctor Comb Submark" class="nav-logo-submark">
+              <picture>
+                <source srcset="assets/brand/submark-96.avif" type="image/avif">
+                <source srcset="assets/brand/submark-96.webp" type="image/webp">
+                <img src="assets/brand/submark-96.png" alt="Doctor Comb Submark" class="nav-logo-submark" width="40" height="43" loading="lazy">
+              </picture>
             </div>
             <div class="nav-logo-text">
               <span class="nav-logo-title">DOCTOR COMB</span>
@@ -504,7 +511,8 @@
     </div>
   </footer>
 
-  <script src="global-components.js"></script>
-  <script src="app.js"></script>
+  <script defer src="dist/global-components.min.js?v=perf1"></script>
+  <script defer src="dist/app.min.js?v=perf1"></script>
+  <script defer src="dist/blog-engine.min.js?v=perf1"></script>
 </body>
 </html>

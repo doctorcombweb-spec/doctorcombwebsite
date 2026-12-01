@@ -1,0 +1,1038 @@
+/* ==========================================================================
+   CONTACT PAGE - HAIRFIX EXACT DESIGN SPEC
+   ========================================================================== */
+
+body.contact-page {
+  background-color: #FFFFFF;
+  color: #281E1E;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  padding-top: 0;
+  padding-bottom: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.contact-container {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* --- Brand Typography & Helpers --- */
+.text-forest-green {
+  color: #4F3828 !important;
+}
+
+.font-heading {
+  font-family: 'Manrope', sans-serif;
+}
+
+/* --- Navbar (Clean Doctor Comb) --- */
+.contact-navbar {
+  position: relative;
+  top: 0;
+  z-index: 1000;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #ECEEEF;
+  padding: 16px 0;
+}
+
+.contact-nav-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.contact-logo {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: 1.55rem;
+  color: #281E1E;
+  text-decoration: none;
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+}
+
+.contact-nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.contact-nav-item a {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #4F3828;
+  text-decoration: none;
+  position: relative;
+  padding: 6px 0;
+  transition: color 0.15s ease;
+}
+
+.contact-nav-item a:hover {
+  color: #4F3828;
+}
+
+.contact-nav-item a.active {
+  color: #281E1E;
+  font-weight: 700;
+}
+
+.contact-nav-item a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #4F3828;
+  border-radius: 2px;
+}
+
+.btn-contact-consult {
+  background-color: #E1AA72;
+  color: #281E1E !important;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-contact-consult:hover {
+  background-color: #EEB77F;
+  transform: translateY(-1px);
+}
+
+.btn-contact-consult svg {
+  transition: transform 0.18s ease;
+}
+
+.btn-contact-consult:hover svg {
+  transform: translateX(3px);
+}
+
+.contact-mobile-burger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  color: #281E1E;
+}
+
+/* --- Hero Section --- */
+.contact-hero {
+  padding: 48px 0 36px;
+  background-color: #FFFFFF;
+}
+
+.contact-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.contact-hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 5.2vw, 4.4rem);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: #281E1E;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.contact-hero-title span {
+  display: block;
+}
+
+.contact-hero-sub {
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.22rem;
+  color: #4F3828;
+  font-weight: 500;
+  margin-top: 18px;
+  line-height: 1.4;
+}
+
+.contact-hero-visual {
+  position: relative;
+  width: 100%;
+}
+
+.contact-hero-img-box {
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.08);
+  aspect-ratio: 4 / 3;
+  background-color: #F7F5F0;
+}
+
+.contact-hero-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --- 3 Contact Action Cards (Vertical Stack) --- */
+.contact-actions-section {
+  padding: 12px 0 28px;
+}
+
+.contact-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-action-card {
+  border-radius: 12px;
+  padding: 22px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+/* Light Outline Cards (Call Us & Visit Centre) */
+.contact-card-light {
+  background-color: #FFFFFF;
+  border: 1.5px solid #E7E7E7;
+}
+
+.contact-card-light:hover {
+  border-color: #E7E7E7;
+  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+}
+
+/* Accent Dark Luxury Card (WhatsApp Us) */
+.contact-card-green {
+  background-color: #4F3828;
+  border: 1.5px solid #E1AA72;
+  box-shadow: 0 8px 24px -6px rgba(79, 56, 40, 0.35);
+}
+
+.contact-card-green:hover {
+  background-color: #3D2B1F;
+  border-color: #E1AA72;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -6px rgba(79, 56, 40, 0.45);
+}
+
+.contact-card-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.contact-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-card-light .contact-card-icon {
+  background-color: #F7F5F0;
+  color: #281E1E;
+}
+
+.contact-card-green .contact-card-icon {
+  background-color: #E1AA72;
+  color: #281E1E;
+}
+
+.contact-card-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-card-title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.contact-card-light .contact-card-title {
+  color: #281E1E;
+}
+
+.contact-card-green .contact-card-title {
+  color: #FFFFFF;
+}
+
+.contact-card-sub {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+.contact-card-light .contact-card-sub {
+  color: #7A6652;
+}
+
+.contact-card-green .contact-card-sub {
+  color: #C1B59D;
+}
+
+/* Card Buttons */
+.contact-card-btn {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 10px 22px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.contact-btn-outline {
+  background: transparent;
+  color: #281E1E;
+  border: 1.5px solid #281E1E;
+}
+
+.contact-action-card:hover .contact-btn-outline {
+  background-color: #281E1E;
+  color: #FFFFFF;
+}
+
+.contact-btn-white {
+  background-color: #E1AA72;
+  color: #281E1E;
+  border: 1.5px solid #E1AA72;
+  box-shadow: 0 4px 14px rgba(225, 170, 114, 0.3);
+}
+
+.contact-action-card:hover .contact-btn-white {
+  background-color: #EEB77F;
+  color: #281E1E;
+  border-color: #EEB77F;
+  transform: translateY(-2px);
+}
+
+.contact-btn-whatsapp {
+  background-color: #25D366 !important;
+  color: #062B14 !important;
+  border: 1.5px solid #25D366 !important;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+}
+
+.contact-action-card:hover .contact-btn-whatsapp,
+.contact-btn-whatsapp:hover {
+  background-color: #1EBE5D !important;
+  color: #062B14 !important;
+  border-color: #1EBE5D !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+}
+
+/* --- "PREFER A CALL BACK?" Section --- */
+.contact-callback-section {
+  padding: 16px 0 44px;
+}
+
+.callback-card {
+  background-color: #F4F5F4;
+  border-radius: 14px;
+  padding: 40px 48px;
+}
+
+.callback-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.callback-eyebrow {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #7A6652;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.callback-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 3.2vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #281E1E;
+  margin: 0 0 8px;
+  line-height: 1.15;
+}
+
+.callback-desc {
+  font-family: 'Manrope', sans-serif;
+  font-size: 1rem;
+  color: #4F3828;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.callback-form-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.callback-inputs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.callback-input {
+  width: 100%;
+  background-color: #FFFFFF;
+  border: 1px solid #E7E7E7;
+  border-radius: 6px;
+  padding: 13px 16px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.95rem;
+  color: #281E1E;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.callback-input:focus {
+  border-color: #4F3828;
+  box-shadow: 0 0 0 3px rgba(79, 56, 40, 0.15);
+}
+
+.callback-input::placeholder {
+  color: #C1B59D;
+}
+
+.btn-callback-submit {
+  width: 100%;
+  background-color: #E1AA72;
+  color: #281E1E;
+  border: none;
+  border-radius: 6px;
+  padding: 14px 20px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.btn-callback-submit:hover {
+  background-color: #281E1E;
+  color: #FFFFFF;
+}
+
+.btn-callback-submit:active {
+  transform: scale(0.99);
+}
+
+.callback-legal {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.78rem;
+  color: #7A6652;
+  margin-top: 10px;
+}
+
+.callback-success-msg {
+  display: none;
+  background-color: #F7F5F0;
+  border: 1px solid #E1AA72;
+  color: #4F3828;
+  border-radius: 6px;
+  padding: 14px 18px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-top: 12px;
+  align-items: center;
+  gap: 10px;
+}
+
+/* --- "OUR LOCATION" Section --- */
+.contact-location-section {
+  padding: 16px 0 68px;
+}
+
+.location-header {
+  margin-bottom: 28px;
+}
+
+.location-eyebrow {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #7A6652;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.location-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #281E1E;
+  margin: 0 0 10px;
+  line-height: 1.15;
+}
+
+.location-sub {
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.05rem;
+  color: #4F3828;
+  margin: 0;
+  max-width: 620px;
+  line-height: 1.5;
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.35fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* Centre Info Card */
+.centre-info-card {
+  background-color: #F8F9F8;
+  border: 1px solid #E7E7E7;
+  border-radius: 12px;
+  padding: 30px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.centre-block-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.centre-icon {
+  color: #4F3828;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.centre-block-title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.12rem;
+  color: #281E1E;
+  margin: 0;
+}
+
+.centre-address {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.92rem;
+  color: #4F3828;
+  line-height: 1.5;
+  margin: 0 0 0 28px;
+}
+
+.centre-divider {
+  height: 1px;
+  background-color: #E7E7E7;
+  margin: 22px 0;
+  border: none;
+}
+
+.opening-hours-list {
+  margin: 0 0 0 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.88rem;
+  color: #4F3828;
+}
+
+.hours-day {
+  color: #281E1E;
+  font-weight: 600;
+  min-width: 90px;
+}
+
+.hours-time {
+  color: #4F3828;
+  font-weight: 500;
+}
+
+.hours-closed {
+  color: #C1B59D;
+  font-weight: 500;
+}
+
+.btn-centre-directions {
+  margin-top: 24px;
+  width: 100%;
+  background-color: #FFFFFF;
+  border: 1.5px solid #E7E7E7;
+  border-radius: 6px;
+  padding: 12px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #281E1E;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.18s ease;
+}
+
+.btn-centre-directions:hover {
+  background-color: #281E1E;
+  border-color: #281E1E;
+  color: #FFFFFF;
+}
+
+/* Map Display Box */
+.centre-map-box {
+  background-color: #E7E7E7;
+  border: 1px solid #E7E7E7;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  min-height: 380px;
+}
+
+.map-link-wrapper {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.centre-map-img {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.map-link-wrapper:hover .centre-map-img {
+  transform: scale(1.02);
+}
+
+.centre-map-box iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  border: 0;
+  display: block;
+}
+
+/* Custom styled Google Map Card Overlay matching mockup */
+.map-badge-overlay {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background-color: #FFFFFF;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  padding: 10px 14px;
+  z-index: 2;
+  max-width: 200px;
+  pointer-events: auto;
+}
+
+.map-badge-title {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: 0.82rem;
+  color: #281E1E;
+  margin: 0 0 2px;
+}
+
+.map-badge-addr {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.72rem;
+  color: #4F3828;
+  line-height: 1.35;
+  margin: 0 0 6px;
+}
+
+.map-badge-link {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.72rem;
+  color: #E1AA72;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.map-badge-link:hover {
+  text-decoration: underline;
+}
+
+/* --- Footer (Exact HairFix Dark Footer) --- */
+.contact-footer {
+  background-color: #1B1414;
+  color: #C1B59D;
+  padding: 60px 0 28px;
+  border-top: 1px solid #1D211F;
+}
+
+.contact-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.3fr 1.15fr;
+  gap: 40px;
+  margin-bottom: 44px;
+}
+
+.footer-logo {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: 1.6rem;
+  color: #FFFFFF;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.footer-bio {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #C1B59D;
+  margin: 0 0 20px;
+  max-width: 270px;
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-social-link {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #C1B59D;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.footer-social-link:hover {
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.footer-heading {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #FFFFFF;
+  margin: 0 0 16px;
+  letter-spacing: 0.01em;
+}
+
+.footer-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-nav-list a {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.88rem;
+  color: #C1B59D;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.footer-nav-list a:hover {
+  color: #FFFFFF;
+}
+
+.footer-location-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #C1B59D;
+}
+
+.footer-info-item svg {
+  color: #C1B59D;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.footer-cta-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.btn-footer-consult {
+  background-color: #E1AA72;
+  color: #281E1E !important;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  padding: 10px 18px;
+  border-radius: 6px;
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 20px;
+  transition: background-color 0.18s ease;
+}
+
+.btn-footer-consult:hover {
+  background-color: #D49B61;
+}
+
+.footer-legal-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-legal-links a {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.85rem;
+  color: #C1B59D;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.footer-legal-links a:hover {
+  color: #FFFFFF;
+}
+
+.contact-footer-bottom {
+  border-top: 1px solid #1E211F;
+  padding-top: 22px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.82rem;
+  color: #7A6652;
+}
+
+/* --- Mobile Navigation Drawer --- */
+.contact-mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1200;
+}
+
+.contact-mobile-menu.open {
+  display: block;
+}
+
+.contact-mobile-drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 290px;
+  height: 100%;
+  background-color: #FFFFFF;
+  padding: 24px;
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* --- Responsive Media Queries --- */
+@media (max-width: 991px) {
+
+  .contact-nav-menu,
+  .btn-contact-consult {
+    display: none;
+  }
+
+  .contact-mobile-burger {
+    display: block;
+  }
+
+  .contact-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .contact-hero-visual {
+    max-width: 500px;
+  }
+
+  .callback-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-action-card {
+    padding: 18px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .contact-card-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .callback-card {
+    padding: 28px 20px;
+  }
+
+  .callback-inputs-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+
+
+
+.map-badge-link { color: var(--brand-primary-ink); }
+.hours-closed { color: var(--error) !important; }
+@media (max-width: 640px) {
+  /* Contact Page Mobile Polish */
+  .contact-container {
+    padding: 0 var(--container-gutter);
+  }
+
+  .contact-hero {
+    padding: 32px 0 24px;
+  }
+
+  .contact-hero-title {
+    font-size: clamp(2.15rem, 8.8vw, 3rem);
+  }
+
+  .contact-hero-sub {
+    font-size: 1rem;
+    margin-top: 12px;
+  }
+
+  .contact-card-left {
+    gap: 14px;
+  }
+
+  .contact-card-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .contact-card-btn {
+    min-height: 44px;
+  }
+
+  .contact-location-section {
+    padding: 12px 0 48px;
+  }
+
+  .centre-info-card {
+    padding: 22px 18px;
+  }
+
+  .centre-map-box,
+  .centre-map-box iframe {
+    min-height: 270px !important;
+    height: 270px !important;
+  }
+
+}
+@media (max-width: 480px) {
+  .centre-address,
+  .opening-hours-list {
+    margin-left: 0;
+  }
+
+  .hours-row {
+    flex-wrap: wrap;
+    gap: 2px 12px;
+  }
+
+}

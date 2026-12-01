@@ -1,4 +1,32 @@
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500;1,6..96,700&family=Lilita+One&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+/* Self-hosted subsetted WOFF2 fonts replace render-blocking Google Fonts @import */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('assets/fonts/web/manrope-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Lilita One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('assets/fonts/web/lilita-one-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('assets/fonts/web/bodoni-moda-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('assets/fonts/web/bodoni-moda-italic-latin.woff2') format('woff2');
+}
 
 /* ==========================================================================
    DOCTOR COMB - OFFICIAL BRAND DESIGN SYSTEM
@@ -1625,6 +1653,16 @@ button {
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.real-results-track > picture {
+  width: 20%;
+  min-width: 20%;
+  flex: 0 0 20%;
+  height: clamp(180px, 16vw, 260px);
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
 .real-results-ribbon-img {
   width: 20%;
   min-width: 20%;
@@ -1641,6 +1679,13 @@ button {
   user-select: none;
   -webkit-user-drag: none;
   cursor: pointer;
+}
+
+.real-results-track > picture > .real-results-ribbon-img {
+  width: 100%;
+  min-width: 100%;
+  flex: none;
+  height: 100%;
 }
 
 .real-results-ribbon-strip:hover .real-results-ribbon-img {
@@ -1758,6 +1803,20 @@ button {
     min-width: 0;
   }
 
+  .real-results-track > picture {
+    width: 82vw;
+    min-width: 82vw;
+    max-width: 440px;
+    flex: 0 0 auto;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    border-radius: 16px;
+    overflow: hidden;
+    display: block;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
   .real-results-ribbon-img {
     width: 82vw;
     min-width: 82vw;
@@ -1769,6 +1828,14 @@ button {
     object-fit: cover;
     scroll-snap-align: start;
     scroll-snap-stop: always;
+  }
+
+  .real-results-track > picture > .real-results-ribbon-img {
+    width: 100%;
+    min-width: 100%;
+    max-width: none;
+    height: 100%;
+    flex: none;
   }
 }
 
@@ -1805,10 +1872,22 @@ button {
 }
 
 @media (max-width: 480px) {
+  .real-results-track > picture {
+    width: 84vw;
+    min-width: 84vw;
+    border-radius: 14px;
+  }
+
   .real-results-ribbon-img {
     width: 84vw;
     min-width: 84vw;
     border-radius: 14px;
+  }
+
+  .real-results-track > picture > .real-results-ribbon-img {
+    width: 100%;
+    min-width: 100%;
+    height: 100%;
   }
 }
 

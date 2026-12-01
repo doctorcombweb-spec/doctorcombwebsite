@@ -1,20 +1,27 @@
 # Studio (deployed separately under aura-hair-admin)
 studio/
 
-# Raw Design files & Guides
+# Raw Design files, Guides & Screenshots
 Brand Guide with copyright/
 /Products/
+new revoews/
+website-screenshots/
+screenshots/
+mobile biew website screesnhots/
 *.ai
 *.pdf
 AURA_Blog_Portal_SEO_Architecture.html
 image-generation-prompts.txt
+doctor comb.png
+test1.html
 server.js
+scripts/
 
-# Local backups
+# Local backups & source PNGs superseded by opt/
 assets/images/backup_*/
+assets/images/products/*.png
 
 # OS & Git
 .git
 .DS_Store
 *.log
-

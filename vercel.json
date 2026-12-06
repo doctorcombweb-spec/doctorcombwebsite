@@ -70,5 +70,27 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/services",
+      "destination": "/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/products",
+      "destination": "/products.html",
+      "permanent": true
+    },
+    {
+      "source": "/blogs",
+      "destination": "/blogs.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html",
+      "permanent": true
+    }
   ]
 }

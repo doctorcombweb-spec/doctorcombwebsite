@@ -4,8 +4,8 @@ import path from 'path'
 
 const client = getCliClient({apiVersion: '2023-05-03'})
 
-// Read BASE_ARTICLES from generate-blogs.js
-const generateBlogsPath = path.resolve(process.cwd(), '../generate-blogs.js')
+// Read BASE_ARTICLES from scripts/generate-blogs.js
+const generateBlogsPath = path.resolve(process.cwd(), '../scripts/generate-blogs.js')
 const fileContent = fs.readFileSync(generateBlogsPath, 'utf8')
 
 const match = fileContent.match(/const BASE_ARTICLES = (\[[\s\S]*?\n\]);/)
@@ -219,7 +219,7 @@ async function runImport() {
       categoriesMap[catName] = doc._id
     }
 
-    const assetsDir = path.resolve(process.cwd(), '../')
+    const assetsDir = path.resolve(process.cwd(), '../public')
 
     console.log('Syncing all 12 SEO-optimized articles into Sanity...')
     for (const article of BASE_ARTICLES) {

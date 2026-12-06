@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * Build & minify CSS/JS bundles into dist/ using esbuild.
+ * Build & minify src/css and src/js into public/dist/ using esbuild.
  */
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
-const DIST = path.join(ROOT, 'dist');
+const DIST = path.join(ROOT, 'public', 'dist');
 const ESBUILD = path.join(ROOT, 'studio', 'node_modules', '.bin', 'esbuild');
 
 if (!fs.existsSync(ESBUILD)) {
@@ -21,7 +21,7 @@ if (!fs.existsSync(DIST)) {
 
 const cssTargets = ['common', 'home', 'services', 'products', 'blogs', 'contact'];
 for (const name of cssTargets) {
-  const src = path.join(ROOT, 'css', `${name}.css`);
+  const src = path.join(ROOT, 'src', 'css', `${name}.css`);
   const out = path.join(DIST, `styles.${name}.min.css`);
   execSync(`"${ESBUILD}" "${src}" --minify --outfile="${out}"`, { stdio: 'inherit' });
 }
@@ -34,7 +34,7 @@ const jsTargets = [
 ];
 
 for (const [srcName, outName] of jsTargets) {
-  const src = path.join(ROOT, srcName);
+  const src = path.join(ROOT, 'src', 'js', srcName);
   const out = path.join(DIST, outName);
   execSync(`"${ESBUILD}" "${src}" --minify --outfile="${out}"`, { stdio: 'inherit' });
 }

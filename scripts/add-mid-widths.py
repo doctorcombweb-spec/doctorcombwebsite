@@ -5,6 +5,8 @@ Idempotent: groups that already contain the mid width are skipped."""
 import re, os, glob
 from PIL import Image
 
+os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public"))
+
 MID = {(400, 720): 620, (420, 720): 620, (440, 720): 620, (480, 720): 640,
        (540, 960): 768, (640, 1024): 768}
 Q = {"avif": dict(quality=60, speed=4), "webp": dict(quality=80, method=6)}

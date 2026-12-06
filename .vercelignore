@@ -1,27 +1,22 @@
-# Studio (deployed separately under aura-hair-admin)
+# Not part of the deployed site
 studio/
+design-source/
+_archive/
+docs/
+src/
 
-# Raw Design files, Guides & Screenshots
-Brand Guide with copyright/
-/Products/
-new revoews/
-website-screenshots/
-screenshots/
-mobile biew website screesnhots/
+# Local-only tooling (scripts/generate-blogs.js must stay: Vercel runs it at build time)
+scripts/server.js
+scripts/*.py
+scripts/build-assets.js
+
+# Source masters superseded by the optimized files in opt/
+public/assets/images/backup_*/
+public/assets/images/products/*.png
+
+# Misc
 *.ai
 *.pdf
-AURA_Blog_Portal_SEO_Architecture.html
-image-generation-prompts.txt
-doctor comb.png
-test1.html
-server.js
-scripts/
-
-# Local backups & source PNGs superseded by opt/
-assets/images/backup_*/
-assets/images/products/*.png
-
-# OS & Git
+*.log
 .git
 .DS_Store
-*.log

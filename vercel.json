@@ -1,6 +1,6 @@
 {
-  "buildCommand": "node generate-blogs.js",
-  "outputDirectory": ".",
+  "buildCommand": "node scripts/generate-blogs.js",
+  "outputDirectory": "public",
   "rewrites": [
     {
       "source": "/:slug.html",

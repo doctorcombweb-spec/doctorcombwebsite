@@ -2,6 +2,9 @@ const fs = require('fs');
 const path = require('path');
 const https = require('https');
 
+// Everything the site serves lives in public/ (HTML pages, assets, dist bundles, sitemap, robots).
+const SITE_DIR = path.join(__dirname, '..', 'public');
+
 const SANITY_CONFIG = {
   projectId: 'x7c5k7yy',
   dataset: 'production',
@@ -1701,7 +1704,7 @@ async function runGenerator() {
   // 4. Generate standalone .html file for each article
   allArticles.forEach(article => {
     const fileName = `${article.slug}.html`;
-    const filePath = path.join(__dirname, fileName);
+    const filePath = path.join(SITE_DIR, fileName);
     const htmlContent = renderHtmlTemplate(article, allArticles);
 
     fs.writeFileSync(filePath, htmlContent, 'utf8');
@@ -1709,7 +1712,7 @@ async function runGenerator() {
   });
 
   // 4b. Pre-render all articles directly into blogs.html for instantaneous SEO and visual completeness
-  const blogsHtmlPath = path.join(__dirname, 'blogs.html');
+  const blogsHtmlPath = path.join(SITE_DIR, 'blogs.html');
   if (fs.existsSync(blogsHtmlPath)) {
     let blogsHtml = fs.readFileSync(blogsHtmlPath, 'utf8');
     const cardsHtml = allArticles.map((article, idx) => {
@@ -1782,7 +1785,7 @@ async function runGenerator() {
 ${sitemapUrls.join('\n')}
 </urlset>`;
 
-  fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), sitemapXml, 'utf8');
+  fs.writeFileSync(path.join(SITE_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
   console.log('  ✓ Generated: sitemap.xml (core pages + all 12 article URLs)');
 
   // 6. Auto-Generate robots.txt
@@ -1791,7 +1794,7 @@ Allow: /
 
 Sitemap: ${SANITY_CONFIG.siteUrl}/sitemap.xml
 `;
-  fs.writeFileSync(path.join(__dirname, 'robots.txt'), robotsTxt, 'utf8');
+  fs.writeFileSync(path.join(SITE_DIR, 'robots.txt'), robotsTxt, 'utf8');
   console.log('  ✓ Generated: robots.txt (pointing crawlers to sitemap.xml)');
 
   if (process.env.VERCEL || process.argv.includes('--inline-css')) inlineStylesheets();
@@ -1804,11 +1807,11 @@ Sitemap: ${SANITY_CONFIG.siteUrl}/sitemap.xml
 function inlineStylesheets() {
   const linkRe = /<link rel="stylesheet" href="(dist\/styles\.[a-z]+\.min\.css)(?:\?[^"]*)?">[ \t]*\r?\n?/g;
   let pages = 0;
-  for (const file of fs.readdirSync(__dirname).filter(f => f.endsWith('.html'))) {
-    const filePath = path.join(__dirname, file);
+  for (const file of fs.readdirSync(SITE_DIR).filter(f => f.endsWith('.html'))) {
+    const filePath = path.join(SITE_DIR, file);
     const html = fs.readFileSync(filePath, 'utf8');
     const out = html.replace(linkRe, (_, href) => {
-      const css = fs.readFileSync(path.join(__dirname, href), 'utf8').replace(/url\(\.\.\//g, 'url(');
+      const css = fs.readFileSync(path.join(SITE_DIR, href), 'utf8').replace(/url\(\.\.\//g, 'url(');
       return `<style>${css}</style>\n`;
     });
     if (out !== html) { fs.writeFileSync(filePath, out, 'utf8'); pages++; }

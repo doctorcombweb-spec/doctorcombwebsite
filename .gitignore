@@ -18,12 +18,14 @@ studio/.vercel/
 Thumbs.db
 *.log
 
-# Raw Design files
-Brand Guide with copyright/
-/Products/
+# Raw design files and review screenshots (kept locally only)
+design-source/
 *.ai
 
 # Local backups
-assets/images/backup_*/
+public/assets/images/backup_*/
 
 .vercel
+
+# Python
+__pycache__/

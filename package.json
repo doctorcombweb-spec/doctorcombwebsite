@@ -2,17 +2,24 @@
   "name": "doctor-comb-website",
   "version": "1.0.0",
   "description": "AURA Hair Replacement Clinic Website & Static Blog Generator",
-  "main": "generate-blogs.js",
+  "main": "scripts/generate-blogs.js",
   "scripts": {
-    "start": "node server.js",
-    "serve": "node server.js",
-    "serve:python": "python3 -m http.server 8080",
+    "start": "node scripts/server.js",
+    "serve": "node scripts/server.js",
+    "serve:python": "python3 -m http.server 8080 --directory public",
     "studio": "cd studio && npm run dev",
-    "generate-blogs": "node generate-blogs.js",
+    "generate-blogs": "node scripts/generate-blogs.js",
     "build:assets": "node scripts/build-assets.js",
-    "build": "node scripts/build-assets.js && node generate-blogs.js"
+    "build": "node scripts/build-assets.js && node scripts/generate-blogs.js",
+    "images:optimize": "python3 scripts/optimize-images.py",
+    "images:mid-widths": "python3 scripts/add-mid-widths.py"
   },
-  "keywords": ["hair-patch", "delhi", "hair-replacement", "sanity"],
+  "keywords": [
+    "hair-patch",
+    "delhi",
+    "hair-replacement",
+    "sanity"
+  ],
   "author": "AURA Clinic",
   "license": "ISC"
 }

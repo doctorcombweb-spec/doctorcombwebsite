@@ -1174,6 +1174,12 @@ function optimizeArticleImg(url, width) {
   return url;
 }
 
+function articleHeroSrcset(url) {
+  if (!url || url.indexOf('cdn.sanity.io/images/') === -1) return '';
+  return [480, 720, 960].map(w => `${optimizeArticleImg(url, w)} ${w}w`).join(', ');
+}
+const ARTICLE_HERO_SIZES = '(max-width: 960px) 100vw, 960px';
+
 function renderHtmlTemplate(article, allArticles) {
   const pageTitle = article.seoTitle || `${article.title} | Doctor Comb Delhi`;
   const metaDesc = article.excerpt ? escapeHtmlAttr(article.excerpt) : 'Expert non-surgical hair replacement guide by Doctor Comb Nirman Vihar, Delhi.';
@@ -1359,6 +1365,8 @@ ${jsonLdString}
   <!-- Preload critical self-hosted font -->
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/web/manrope-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/web/lilita-one-latin.woff2" crossorigin>
+  ${articleHeroSrcset(article.img) && !/blog_card_/.test(article.img) ? `<link rel="preconnect" href="https://cdn.sanity.io">
+  <link rel="preload" as="image" href="${optimizeArticleImg(article.img, 960)}" imagesrcset="${articleHeroSrcset(article.img)}" imagesizes="${ARTICLE_HERO_SIZES}" fetchpriority="high">` : ''}
 
   <link rel="stylesheet" href="dist/styles.common.min.css?v=perf1">
   <link rel="stylesheet" href="dist/styles.blogs.min.css?v=perf1">
@@ -1448,7 +1456,7 @@ ${jsonLdString}
 
       <!-- Featured Image Hero -->
       ${/blog_card_/.test(article.img) ? '' : `<div class="blog-featured-media">
-        <img src="${optimizeArticleImg(article.img, 960)}" alt="${escapeHtmlAttr(article.title)}" class="blog-featured-img" width="960" height="536" fetchpriority="high" decoding="sync">
+        <img src="${optimizeArticleImg(article.img, 960)}"${articleHeroSrcset(article.img) ? ` srcset="${articleHeroSrcset(article.img)}" sizes="${ARTICLE_HERO_SIZES}"` : ''} alt="${escapeHtmlAttr(article.title)}" class="blog-featured-img" width="960" height="536" fetchpriority="high" decoding="sync">
       </div>`}
 
       <!-- Main 3-Column Content Section -->
@@ -1642,7 +1650,7 @@ ${jsonLdString}
   </footer>
 
   <script defer src="dist/global-components.min.js?v=perf1"></script>
-  <script defer src="dist/app.min.js?v=perf1"></script>
+  <script defer src="dist/app.min.js?v=perf3"></script>
   <script defer src="dist/blog-engine.min.js?v=perf1"></script>
 </body>
 </html>
@@ -1786,7 +1794,26 @@ Sitemap: ${SANITY_CONFIG.siteUrl}/sitemap.xml
   fs.writeFileSync(path.join(__dirname, 'robots.txt'), robotsTxt, 'utf8');
   console.log('  ✓ Generated: robots.txt (pointing crawlers to sitemap.xml)');
 
+  if (process.env.VERCEL || process.argv.includes('--inline-css')) inlineStylesheets();
+
   console.log('🎉 All standalone blog HTML pages & sitemap generated successfully!');
+}
+
+// Inline the minified page stylesheets into each HTML file so first paint never waits on a CSS request.
+// Runs only on Vercel (or with --inline-css) so the committed HTML keeps normal <link> tags for local dev.
+function inlineStylesheets() {
+  const linkRe = /<link rel="stylesheet" href="(dist\/styles\.[a-z]+\.min\.css)(?:\?[^"]*)?">[ \t]*\r?\n?/g;
+  let pages = 0;
+  for (const file of fs.readdirSync(__dirname).filter(f => f.endsWith('.html'))) {
+    const filePath = path.join(__dirname, file);
+    const html = fs.readFileSync(filePath, 'utf8');
+    const out = html.replace(linkRe, (_, href) => {
+      const css = fs.readFileSync(path.join(__dirname, href), 'utf8').replace(/url\(\.\.\//g, 'url(');
+      return `<style>${css}</style>\n`;
+    });
+    if (out !== html) { fs.writeFileSync(filePath, out, 'utf8'); pages++; }
+  }
+  console.log(`  ✓ Inlined stylesheets into ${pages} pages.`);
 }
 
 runGenerator();

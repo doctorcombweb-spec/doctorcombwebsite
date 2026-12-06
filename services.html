@@ -380,6 +380,7 @@
           <!-- Left: Big Realistic Photo of Method -->
           <div class="service-detail-visual">
             <img id="activeServiceImg" src="assets/images/opt/service_bonding-720w.webp"
+              srcset="assets/images/opt/service_bonding-480w.webp 480w, assets/images/opt/service_bonding-720w.webp 720w" sizes="(max-width: 767px) 92vw, 460px"
               alt="Hair Bonding procedure close up" class="service-detail-img" width="720" height="540" loading="lazy" decoding="async">
           </div>
 
@@ -899,6 +900,7 @@
       imgEl.style.transform = 'scale(0.98)';
 
       setTimeout(() => {
+        imgEl.srcset = data.imgSrc.replace('-720w.webp', '-480w.webp') + ' 480w, ' + data.imgSrc + ' 720w';
         imgEl.src = data.imgSrc;
         imgEl.alt = data.imgAlt;
         imgEl.style.opacity = '1';
@@ -1056,7 +1058,7 @@
     checkMobileView();
   </script>
   <script defer src="dist/global-components.min.js?v=perf1"></script>
-  <script defer src="dist/app.min.js?v=perf1"></script>
+  <script defer src="dist/app.min.js?v=perf3"></script>
 </body>
 
 </html>

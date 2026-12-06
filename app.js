@@ -167,7 +167,7 @@ function initHeroCarousel() {
   });
 
   // Pre-hydrate slide 1 right before the 4s auto-advance so initial load stays focused on LCP
-  setTimeout(() => hydrateSlide(1), 3000);
+  if (!(navigator.connection && navigator.connection.saveData)) setTimeout(() => hydrateSlide(1), 3000);
 
   startAutoPlay();
 }
@@ -807,7 +807,8 @@ function initMobileCarousels() {
   }
 
   window.refreshMobileCarousels = refreshAll;
-  refreshAll();
+  // Below-the-fold dots: wait for idle so their layout reads never block the first paint.
+  (window.requestIdleCallback || ((fn) => setTimeout(fn, 200)))(refreshAll);
 
   if (!window._carouselResizeBound) {
     window._carouselResizeBound = true;
@@ -837,28 +838,34 @@ function initMobileCarousels() {
    -------------------------------------------------------------------------- */
 function initLazyMapEmbeds() {
   const frames = document.querySelectorAll('iframe.lazy-map-iframe[data-src]');
-  if (!frames.length) return;
 
-  const loadFrame = (iframe) => {
+  frames.forEach((iframe) => {
+    const holder = iframe.parentElement;
     const src = iframe.getAttribute('data-src');
-    if (src) {
+    if (!holder || !src) return;
+
+    // Facade: the 3rd-party map (and the back/forward-cache block it causes) only loads on a tap.
+    const placeholder = document.createElement('div');
+    placeholder.style.cssText = 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:#fff;background:#281E1E';
+    const load = document.createElement('button');
+    load.type = 'button';
+    load.textContent = 'Load interactive map';
+    load.style.cssText = 'font:inherit;font-weight:800;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;background:#fff;color:#281E1E';
+    const open = document.createElement('a');
+    open.href = 'https://maps.google.com/maps?q=' + new URL(src).searchParams.get('q');
+    open.target = '_blank';
+    open.rel = 'noopener';
+    open.textContent = 'Open in Google Maps';
+    open.style.cssText = 'color:#fff;text-decoration:underline;font-size:.9rem';
+    placeholder.append(load, open);
+
+    holder.style.position = 'relative';
+    holder.appendChild(placeholder);
+
+    load.addEventListener('click', () => {
       iframe.setAttribute('src', src);
       iframe.removeAttribute('data-src');
-    }
-  };
-
-  if ('IntersectionObserver' in window) {
-    const obs = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          loadFrame(entry.target);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '250px 0px' });
-
-    frames.forEach((f) => obs.observe(f));
-  } else {
-    frames.forEach(loadFrame);
-  }
+      placeholder.remove();
+    });
+  });
 }
